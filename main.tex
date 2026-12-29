@@ -3,10 +3,10 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks,unicode,bookmarksnumbered]{hyperref}
 \hypersetup{
-  pdftitle={Generic absence of Maass cusp forms on finite covers and in unitary bundles},
+  pdftitle={Generic absence of Maass cusp forms on finite covers unramified after filling and in finite-image unitary bundles with an ordinary cusp},
   pdfauthor={Qian Peng and Peiwei Wu},
   pdfsubject={Spectral theory of finite-area hyperbolic surfaces},
-  pdfkeywords={Maass cusp forms, finite covers, unitary local systems, Teichmuller space}}
+  pdfkeywords={Maass cusp forms, hyperbolic surfaces, finite covers, unitary local systems, Teichm\"uller space, spectral deformation}}
 \newtheorem{main}{Theorem}
 \renewcommand{\themain}{\Alph{main}}
 \newtheorem{lemma}{Lemma}[section]
@@ -27,44 +27,45 @@
 \clubpenalty=10000
 \displaywidowpenalty=10000
 \allowdisplaybreaks[1]
-\title{\vspace{-1.5em}Generic absence of Maass cusp forms\\on finite covers and in unitary bundles}
+\title{\vspace{-1.5em}Generic absence of Maass cusp forms\\[.15em]
+  \Large on finite covers unramified after filling\\
+  and in finite-image unitary bundles with an ordinary cusp}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}\and Peiwei Wu}
 \date{December 29, 2026}
 \begin{document}
 \maketitle
+\vspace{-1.25em}
 
 \begin{abstract}
-We determine when a generic marked hyperbolic surface of finite area
-has no Maass cusp forms on any finite cover that remains unramified
-after filling the punctures. The only exceptions are the three-punctured
-sphere and the once-punctured torus. Allowing ramification over the
-punctures changes the answer in every type. For each type a single
-regular cover then has infinitely many cuspidal eigenvalues for every
-base metric. The positive result follows from simultaneous absence
-for finite-image unitary bundles with at least one trivial peripheral holonomy
-when \(2g+p\ge5\). We obtain independent variations of finitely many
-Fourier boundary conditions from a single pinching family. A return
-across the collar detects reflection-odd states that give no constant
-term on the first passage.
+For a generic finite-area hyperbolic surface of genus \(g\) with
+\(p\ge1\) punctures, no finite cover unramified after filling admits
+a Maass cusp form. The only exceptions are the three-punctured sphere
+and the once-punctured torus. For \(2g+p\ge5\) we prove simultaneous
+absence for all finite-image unitary bundles with identity holonomy
+at some cusp. We treat separately the scalar four-punctured sphere
+and finite-image unitary bundles with identity holonomy at both cusps
+of the twice-punctured torus. Allowing ramification gives, in each
+type, a fixed regular cover with infinitely many cuspidal eigenvalues
+for every base metric. From persistence along one pinching family we
+derive independent variations of finitely many Fourier boundary conditions.
+A return across the collar detects reflection-odd states invisible on
+the first passage.
 \end{abstract}
 
 \section{Introduction}\label{sec:1}
 
 If a hyperbolic surface has no cusp forms, can a finite cover acquire
-one? Even a generic absence theorem on the Teichm\"uller space of the
-cover leaves this question open. The metrics pulled back from the base
-can lie in a lower-dimensional subspace, and an exceptional set of measure
-zero could contain that entire subspace. There is a second issue at the
-ends. A cycle of length \(d\) in the permutation around a puncture gives
-a cusp of degree \(d\) upstairs. After filling, the local map is
-\(z\mapsto z^d\). This distinction determines the answer.
+one? An exceptional set of measure zero in the Teichm\"uller space
+of the cover could contain every metric pulled back from the base.
+The answer also depends on the ends. A cycle of length \(d\) in the
+permutation around a puncture gives a cusp of degree \(d\) upstairs.
+After filling, the local map is \(z\mapsto z^d\).
 
 Let \(S_{g,p}\) be an oriented connected surface of genus \(g\) with
 \(p\ge1\) punctures and \(2g-2+p>0\). We write \(\Teich_{g,p}\) for
 the space of marked complete hyperbolic metrics of finite area, without
 boundary or cone points. A property holds \emph{generically} if its
 exceptional set is meagre and locally Lebesgue null in this space.
-Equivalently the property holds on a residual set of full smooth measure.
 All covers carry the pulled-back metric. A scalar Maass cusp form is a
 nonzero square-integrable eigenfunction of the positive Laplacian whose
 mean vanishes on every sufficiently high horocycle at each cusp.
@@ -128,16 +129,50 @@ higher-order radiation tests. A nonzero coupling of a single vector
 leaves open the possibility that a different vector at the same
 eigenvalue satisfies all the cusp conditions.
 
-Our approach uses degeneration, as in the work of Wolpert \cite{Wo}
-and Judge \cite{JL}. Peng and Wu \cite{PW} study the scalar cuspidal
-locus in marked Teichm\"uller space. Wu and Peng \cite{WP} study
-fixed-twist length rays on the four-punctured sphere and real analytic
-arcs. We develop the collar and spectral arguments needed here in full.
-Neither preprint is invoked as a premise. In the bundle problem an
-entire mean channel can disappear under cutting, and the first
-nonzero Fourier coefficient can take values in a space of arbitrary
-dimension. The proof must therefore distinguish the two signs of a
-frequency while retaining their full multiplicities.
+In 2025 Popov \cite[Theorem and Corollary~1]{Po} proposed a scattering
+criterion for infinite discrete spectrum. It conflicts with the scalar conclusion
+on an open family of four-punctured spheres. Section~\ref{sec:popov}
+exhibits this family and compares the two counting formulas in that
+argument. Our proof uses neither formula.
+
+\subsection{From abelian covers to finite monodromy}
+In the nonexceptional types, our earlier Theorem~D \cite[\S17.2]{PW}
+already proves simultaneous absence for all finite-order characters
+trivial on the peripheral loops and all connected finite abelian
+covers unramified after filling. The trivial character gives the
+scalar case. That theorem also treats each fixed character
+\(\gamma\mapsto\exp(i\beta\, [\gamma]\cdot v)\), where \(v\) is an
+integral homology class on the filled surface, the dot denotes
+algebraic intersection and \(\beta\) is real. Such a character can
+have infinite image, outside Theorem~\ref{thm:bundle}.
+
+The extension in Theorem~\ref{thm:cover} is to nonabelian monodromy.
+For connected covers unramified after filling this first matters in
+genus two, since the filled sphere and torus have abelian fundamental
+groups. For example, on \(S_{2,1}\) send both handle pairs to
+\((\mathbf i,\mathbf j)\) in the quaternion group \(Q_8\). The two
+commutators are \(-1\), so the peripheral loop maps to \(1\). The
+permutation bundle of the regular cover contains the two-dimensional
+irreducible representation of \(Q_8\). In it \(-1\) acts by \(-I\),
+whereas every one-dimensional character kills the commutator.
+Passing to an intermediate cover would again require control of
+the exceptional set along pullbacks of base metrics.
+
+Theorem~\ref{thm:bundle} also reaches partially ramified covers.
+On \(S_{0,5}\) take the successive peripheral images
+\(1,\mathbf i,\mathbf i^{-1},\mathbf j,\mathbf j^{-1}\) in \(Q_8\).
+Their product is \(1\), and they generate the group. The regular
+cover has local degree one over the first puncture and four over
+each of the others. Its permutation bundle has just one ordinary
+cusp, which suffices for simultaneous absence.
+
+We use degeneration as in Wolpert \cite{Wo} and Judge \cite{JL}.
+Our work on scalar deformations \cite[Theorems~A and~B]{WP} gives a
+sharper dichotomy for fixed twists on four-punctured spheres and a
+generic direction test for analytic arcs. The tangent space of a
+pullback family could lie entirely in the exceptional directions.
+Here we construct witnesses in the required families and prove the
+collar and spectral results independently of the preceding preprints.
 
 \subsection{Why a return across the collar is needed}
 On a punctured sphere, pinch a curve enclosing an ordinary cusp \(o\)
@@ -165,11 +200,20 @@ There remains a problem of quantifiers. An unknown cuspidal eigenvalue
 could itself lie in the meromorphic exceptional set. In
 Sections~\ref{sec:2}--\ref{sec:5} we continue a hypothetical persistent
 branch to a short cuff and eliminate the common matching phase of the
-means. In Section~\ref{sec:6} we compare two sectorial continuations of
-the radial equation. Repeating the comparison and averaging over roots
-of unity lets us vary the boundary slopes at finitely many absolute
-frequencies independently. These variations follow from persistence
-on the original ray.
+means. In our work on scalar simplicity in genus two \cite[\S5]{WPtwo}
+and higher genus \cite[\S7.3, (27)--(29)]{PWmany}, we compared two
+sectorial continuations and averaged over roots of unity to obtain
+triangular variations of the Fourier boundary conditions.
+
+Three points enter the bundle argument in Sections~\ref{sec:3}
+and~\ref{sec:6}. Finite holonomy puts the shifted absolute frequencies
+on one lattice \(2\pi m/N\), so a single averaging procedure respects
+all multiplicities. At \(s=1/2\) the two radial powers coalesce.
+Dividing their cancelling combination by \(2s-1\) before differentiating
+recovers a nonzero slope derivative. Finally, the slopes depend on the
+unknown energy. We change coordinates on the common zero set of the
+matching minors, retaining \(s\) as a variable. A finite projection
+then lets us prescribe the slope increments while the root moves.
 
 Sections~\ref{sec:7} and~\ref{sec:8} prove the meromorphic assertions by
 separating terms in parabolic double-coset sums. They also supply the
@@ -177,8 +221,8 @@ mean scattering test used in Section~\ref{sec:4}, independently of the
 persistence argument. In Section~\ref{sec:9} a slope derivative makes
 the energy a local coordinate on an entire eigenvalue group.
 Section~\ref{sec:10} tests a first passage from \(Y\) or a first return
-from \(P\). Section~\ref{sec:11} completes the proof for bundles and
-classifies the covers.
+from \(P\). Section~\ref{sec:11} completes the proofs and constructs
+the ramified counterexamples.
 
 \section{Spectral clusters along a pinching ray}\label{sec:2}
 
@@ -429,6 +473,11 @@ Homogenize the row in \(L\). This follows by substituting \([x:y]=[1-hL:1+hL]\),
 change of projective coordinate is invertible.
 
 \subsection{The transmission parameter}
+
+We adapt the two continuations of \cite[\S5]{WPtwo} and
+\cite[\S7.1--7.2]{PWmany} to rationally shifted modes. If the same
+absolute frequency occurs in several holonomy spaces, it must receive
+the same transmission parameter in each of them.
 
 For all nonzero modes take a common denominator \(N\) for the frequency shifts, set
 \(m=Nk/(2\pi)\in\mathbb{N}\) and introduce an independent variable \(q\), physically
@@ -921,9 +970,12 @@ only need \(q=0\) in that case.
 
 \end{lemma}
 
-We prove the lemma in three steps. First we replace existence of a common root by
-holomorphic identities. We then transfer those identities from one length sector to the
-other. Finally we use roots of unity to isolate finitely many independent variations.
+We first express the existence of a common root by holomorphic identities.
+We then transfer these identities between length sectors and use the
+divisibility argument of \cite[\S5]{WPtwo} and \cite[\S7.3]{PWmany}.
+Here we take a limit of repeated groups of changes on a common parameter
+disk. We must still invert the resulting slope map at the double exponent
+and justify the change of coordinates for a moving common root.
 
 \subsection{A common root condition}
 
@@ -1699,7 +1751,11 @@ proves the fixed-system assertion of Theorem~\ref{thm:bundle} on \(S_{0,n}\) for
 
 \section{Completion of the proofs}\label{sec:11}
 
-\subsection{The scalar four-punctured sphere}
+\subsection{The scalar four-punctured sphere}\label{sec:four}
+
+For the scalar case we need one pinching ray with no persistent cusp
+eigenvalue. We give the argument here without using the full fixed-twist
+dichotomy of \cite[Theorem~A]{WP}.
 
 For four scalar ends the cut gives two identical pants. Use the same origins and the
 involution which interchanges copies by the identity in those frames. It respects the
@@ -1845,6 +1901,91 @@ has an infinite odd spectrum. For a specified countable collection of systems
 with channels, Proposition~\ref{prop:cluster} gives the analytic
 criterion without a uniform spectral cutoff.
 
+\section{Comparison with Popov's scattering criterion}\label{sec:popov}
+
+For a scalar surface of area \(V\) with \(p\) cusps, let \(b_1\) be
+the first denominator with nonzero coefficient in Popov's expansion
+\cite[(2.5)]{Po}
+\[
+ \det S(s)=
+ \left(\sqrt{\pi}\,\frac{\Gamma(s-1/2)}{\Gamma(s)}\right)^p
+ \sum_{j\ge1} a_j b_j^{-2s},
+ \qquad 0<b_1<b_2<\cdots,\quad \Re s>1 .
+\]
+Popov \cite[\S3, Theorem and Corollary~1]{Po} asserts a positive
+linear lower bound in \(T\) for the discrete count up to \(T^2+1/4\)
+when \(b_1>4\), also in a neighborhood of the surface. We give the
+comparison from our earlier papers \cite[\S17.1]{PW} and
+\cite[\S11.1]{WP} to explain the conflict with Section~\ref{sec:four}.
+
+\paragraph{The two coefficients.}
+Write \(F(T)=N_\Gamma(T^2+1/4)+N_R(T)\), where \(N_R\) counts only
+positive resonance ordinates, with multiplicity, as in
+\cite[(2.4), (2.8)]{Po}. Equation~(3.8) of \cite{Po} gives
+\[
+ F(T)=\frac{V}{4\pi}T^2-\frac p\pi T\log T
+       +\frac{p(1-\log 2)-\log b_1}{\pi}T+o(T).
+\]
+Integrating against \(2tT e^{-tT^2}\,dT\) gives the Gaussian sum of
+\cite[(3.5)]{Po} up to \(O(1)\). Indeed a jump at \(r>0\) contributes
+its multiplicity times \(e^{-tr^2}\). The finitely many low terms cost
+\(O(1)\), as does a fixed shift in squared discrete frequencies since
+the quadratic count bounds the Gaussian sum by \(O(t^{-1})\).
+Integrate the main terms by parts. The \(1\) in
+\((T\log T)'=1+\log T\) cancels the \(p/\pi\) in the linear coefficient,
+and scaling \(T=u/\sqrt t\) sends the remainder to \(o(t^{-1/2})\).
+Thus as \(t\downarrow0\) the sum is
+\[
+ \frac{V}{2\pi}\int_0^\infty r e^{-tr^2}\,dr
+ -\frac p\pi\int_0^\infty (\log r)e^{-tr^2}\,dr
+ -\frac{p\log 2+\log b_1}{2\sqrt{\pi t}}+o(t^{-1/2}).
+\]
+In (3.5) the last numerator is \((p+2)\log 2\). Agreement requires
+\(\log b_1=2\log 2\), hence \(b_1=4\). The two formulas are therefore
+incompatible throughout the proposed range \(b_1>4\).
+
+\paragraph{An open family with \(b_1>4\).}
+Use width-one coordinates and disjoint embedded cusp neighborhoods of
+boundary lengths \(l_i\). A transition matrix with lower left entry
+\(c\ne0\) sends \(y>1/l_j\) to a horoball of top height \(l_j/|c|^2\)
+in cusp \(i\) coordinates. Thus \(|c|\ge\sqrt{l_i l_j}\), including
+distinct lifts of the same cusp. For real \(s>1\), unfolding the
+constant term of the Eisenstein series over translations gives for
+each such double coset
+\[
+ \int_{\RR}\frac{y^s\,dx}{|c|^{2s}(x^2+y^2)^s}
+ =\frac{\sqrt\pi\,\Gamma(s-1/2)}{\Gamma(s)}
+   |c|^{-2s}y^{1-s}.
+\]
+In the absolutely convergent determinant expansion each permutation
+\(\sigma\) therefore gives denominators at least
+\(\prod_i\sqrt{l_i l_{\sigma(i)}}=\prod_i l_i\). Cancellation can
+only raise this bound, so \(b_1\ge\prod_i l_i\).
+
+Double the ideal triangle with vertices \(0,1,\infty\), using \(y>1\)
+and horodisks of diameter one at \(0,1\). The three tangent cusp
+neighborhoods have boundary length \(2\) after doubling. Shrink them
+to length \(3/2\). On joining two such pairs of pants along a short
+cuff, the four old neighborhoods remain strictly separated by the
+compact polygon convergence of Section~\ref{sec:2}. Hence
+\(b_1\ge(3/2)^4=81/16>4\) on an open set in \(\Teich_{0,4}\).
+
+For a generic metric in this set, Section~\ref{sec:four} excludes
+all eigenvalues at or above \(1/4\), since square integrability there
+forces zero means. Only finitely many eigenvalues lie below \(1/4\).
+Indeed Neumann bracketing at high horocycles leaves a compact core
+and tails whose nonconstant modes have energy above \(1/4\). On each
+mean, conjugation by the square root of the circumference gives the
+half-line form
+\[
+ \int_0^\infty \bigl(|f'|^2+\tfrac14|f|^2\bigr)\,dr
+ -\tfrac12 |f(0)|^2 .
+\]
+Its restriction to \(f(0)=0\) has lower bound \(1/4\) and codimension
+one. This proves finiteness on the generic set and disproves the
+proposed sufficiency of \(b_1>4\). The spectral conclusion uses the
+independent absence proof above.
+
 \section*{Scope of the finite checks}
 The companion program tests finite instances of the derivative and
 beta-integral identities underlying \eqref{eq:20}--\eqref{eq:21},
@@ -1859,7 +2000,10 @@ estimates, analytic continuation, generic rank assertions and
 spectral conclusions are analytic arguments.
 
 \section*{Author contributions and use of AI}
+\begingroup
+\hyphenpenalty=10000
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+\par\endgroup
 
 \begingroup
 \small
@@ -1895,6 +2039,10 @@ Chapters 5, 10, 15 and 25.
 Meagreness and local nullity of the scalar Maass cuspidal locus in marked hyperbolic Teichm\"uller space,
 preprint (2026), \href{https://doi.org/10.5281/zenodo.25704586}{doi:10.5281/zenodo.25704586}.
 
+\bibitem{PWmany} Q. Peng and P. Wu,
+Generic simplicity of the scalar Laplace spectrum on closed hyperbolic surfaces of every genus at least three,
+preprint (2026), \href{https://doi.org/10.5281/zenodo.25734479}{doi:10.5281/zenodo.25734479}.
+
 \bibitem{PR} Y. N. Petridis and M. S. Risager,
 \href{https://doi.org/10.1112/S0025579312001118}{Dissolving of cusp forms: higher-order Fermi's golden rules},
 \emph{Mathematika} \textbf{59} (2013), no.~2, 269--301.
@@ -1907,6 +2055,10 @@ preprint (2026), \href{https://doi.org/10.5281/zenodo.25704586}{doi:10.5281/zeno
 \href{https://doi.org/10.1090/S0894-0347-1992-1127079-X}{Perturbation theory for the Laplacian on automorphic functions},
 \emph{J. Amer. Math. Soc.} \textbf{5} (1992), no.~1, 1--32.
 
+\bibitem{Po} D. A. Popov,
+\href{https://doi.org/10.4213/im9649e}{Resonances and discrete spectrum of the Laplace operator on hyperbolic surfaces},
+\emph{Izv. Math.} \textbf{89} (2025), no.~5, 1024--1039.
+
 \bibitem{Sa} P. Sarnak,
 \href{https://doi.org/10.1090/S0273-0979-03-00991-1}{Spectra of hyperbolic surfaces},
 \emph{Bull. Amer. Math. Soc.} (N.S.) \textbf{40} (2003), no.~4, 441--478.
@@ -1918,6 +2070,10 @@ preprint (2026), \href{https://doi.org/10.5281/zenodo.25704586}{doi:10.5281/zeno
 \bibitem{WP} P. Wu and Q. Peng,
 \href{https://github.com/zxcipo753/phillips-sarnak-real-analytic-arcs-cusp-dissolution}{Cusp forms on fixed-twist length rays and real analytic arcs},
 preprint (2026).
+
+\bibitem{WPtwo} P. Wu and Q. Peng,
+Generic simplicity of the scalar Laplacian spectrum on closed hyperbolic surfaces of genus two,
+preprint (2026), \href{https://doi.org/10.5281/zenodo.25704465}{doi:10.5281/zenodo.25704465}.
 
 \end{thebibliography}
 \endgroup

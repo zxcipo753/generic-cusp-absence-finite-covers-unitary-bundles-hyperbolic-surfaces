@@ -1,8 +1,8 @@
 {
-  "title": "Generic absence of Maass cusp forms on finite covers and in unitary bundles",
+  "title": "Generic absence of Maass cusp forms on finite covers unramified after filling and in finite-image unitary bundles with an ordinary cusp",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publication_date": "2026-12-29",
   "language": "eng",
   "creators": [
@@ -17,7 +17,7 @@
       "affiliations": []
     }
   ],
-  "description": "<p>For a marked finite-area hyperbolic surface of genus g with p punctures, generic simultaneous absence of Maass cusp forms on all finite covers unramified after filling holds exactly outside the three-punctured sphere and the once-punctured torus. The exceptional set of base metrics is meagre and locally Lebesgue null. For 2g + p ≥ 5 the same conclusion holds simultaneously for all finite-image unitary bundles having at least one cusp with identity holonomy.</p><p>Sectorial continuation across a shrinking collar separates the boundary slopes at finitely many absolute Fourier frequencies. A parabolic double-coset formula detects the two signs of a frequency, and the first return across the collar detects reflection-odd states. If ramification over the punctures is allowed, a cyclic cover for p ≥ 2 or a quaternion cover for p = 1 has infinitely many cuspidal eigenvalues for every base metric.</p>",
+  "description": "<p>For a marked finite-area hyperbolic surface of genus g with p ≥ 1 punctures, generic simultaneous absence of Maass cusp forms on all finite covers unramified after filling holds exactly outside the three-punctured sphere and the once-punctured torus. The exceptional set of base metrics is meagre and locally Lebesgue null. For 2g + p ≥ 5 the same conclusion holds simultaneously for all finite-image unitary bundles with identity holonomy on the whole fiber at one or more cusps. The two remaining positive cases follow from separate arguments for the scalar four-punctured sphere and for finite-image unitary bundles with identity holonomy at both cusps of the twice-punctured torus.</p><p>The cover theorem extends the authors’ earlier Theorem D on connected finite abelian covers to nonabelian monodromy. For 2g + p ≥ 5 the bundle result also allows ramification away from one base puncture over which every local degree is one. Without restrictions on ramification, each type admits a fixed regular cover with infinitely many cuspidal eigenvalues for every base metric.</p><p>Two quaternion examples illustrate these extensions. The proof uses two sectorial continuations to vary Fourier boundary slopes independently and a return across the collar to detect reflection-odd states. A comparison of Popov’s counting formulas explains the conflict with the proposed scattering criterion for infinite discrete spectrum on an open family of four-punctured spheres.</p>",
   "keywords": [
     "Maass cusp forms",
     "hyperbolic surfaces",
