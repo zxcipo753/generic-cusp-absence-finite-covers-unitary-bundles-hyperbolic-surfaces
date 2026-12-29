@@ -1,0 +1,39 @@
+{
+  "title": "Generic absence of Maass cusp forms on finite covers and in unitary bundles",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-29",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>For a marked finite-area hyperbolic surface of genus g with p punctures, generic simultaneous absence of Maass cusp forms on all finite covers unramified after filling holds exactly outside the three-punctured sphere and the once-punctured torus. The exceptional set of base metrics is meagre and locally Lebesgue null. For 2g + p ≥ 5 the same conclusion holds simultaneously for all finite-image unitary bundles having at least one cusp with identity holonomy.</p><p>Sectorial continuation across a shrinking collar separates the boundary slopes at finitely many absolute Fourier frequencies. A parabolic double-coset formula detects the two signs of a frequency, and the first return across the collar detects reflection-odd states. If ramification over the punctures is allowed, a cyclic cover for p ≥ 2 or a quaternion cover for p = 1 has infinitely many cuspidal eigenvalues for every base metric.</p>",
+  "keywords": [
+    "Maass cusp forms",
+    "hyperbolic surfaces",
+    "finite covers",
+    "unitary local systems",
+    "Teichmüller space",
+    "spectral deformation"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/generic-cusp-absence-finite-covers-unitary-bundles-hyperbolic-surfaces",
+      "scheme": "url",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ],
+  "access_right": "open",
+  "license": "cc-by-4.0"
+}
