@@ -98,6 +98,60 @@ def series_product(x, y):
     return [sum(x[i]*y[k-i] for i in range(k+1)) % P for k in range(n)]
 
 
+def ordered_weights():
+    # beta = sqrt(2)-1. Use rationally independent weights beta and
+    # (1-2*beta)/2. Express actual rates as pairs in the basis 1, beta.
+    # The two progressions n+beta and n+1-beta leave gaps in total degree.
+    # 1 < sqrt(2) < 3/2, so both weights are positive.
+    prev = (0, 0)
+    sums = {}
+    for n in range(32):
+        for sign in (1, -1):
+            a, b = 2*n+1, 2*n+1-sign
+            value = F(b, 2), a-b
+            check(value == (n + (1-sign)//2, sign), "irrational rate")
+            check(a >= prev[0] and b >= prev[1] and a+b > sum(prev),
+                  "frequency order")
+            check((a+b) % 2 == 1, "occupied degree")
+            prev = a, b
+            sums[prev] = value
+    # Equal physical rates must be grouped before specializing the variables.
+    products = {}
+    for (a, b), (x, y) in sums.items():
+        for (c, d), (u, v) in sums.items():
+            weight = a+c, b+d
+            check(products.setdefault((x+u, y+v), weight) == weight,
+                  "inconsistent product weight")
+    check(len(products) < len(sums)**2 // 2, "missing collisions")
+    print("PASS  64 shifted frequencies and 4096 products, exact quadratic coordinates")
+
+
+def repetition_coefficients():
+    # Extract [L] [r^j] D(r^m)^L from the values at L=0,...,j.
+    # Interpolation at zero has weights (-1)^(l-1) binom(j,l)/l for l>0.
+    # The L=0 value vanishes in every positive degree.
+    total = 0
+    for alpha in (3, 29, 117):
+        beta = inv(alpha)
+        for m in (1, 3, 4, 7, 9, 12):
+            step = [1] + [0]*12
+            for h in range(1, 12//m+1):
+                step[h*m] = (beta-alpha)*pow(beta, h-1, P) % P
+            powers = [[1]+[0]*12]
+            for _ in range(12):
+                powers.append(series_product(step, powers[-1]))
+            for j in range(1, 13):
+                got = sum((-1)**(l-1)*comb(j, l)*inv(l)*powers[l][j]
+                          for l in range(1, j+1)) % P
+                h = j//m
+                want = 0 if j % m else (pow(beta, h, P)-pow(alpha, h, P))*inv(h) % P
+                check(got == want, ("linear repetition coefficient", m, j))
+                if j == m:
+                    check(got != 0, "vanishing diagonal")
+                total += 1
+    print("PASS  %d linear repetition coefficients on sparse indices" % total)
+
+
 def switches():
     check(all(P % d for d in range(2, isqrt(P)+1)), "field primality")
     g = next(a for a in range(2, P) if
@@ -234,8 +288,30 @@ def matrix_checks():
 
 
 def covering_checks():
+    v4 = [(1, 0), (0, 1), (1, 1), (1, 0), (1, 0)]
+    check(all(any(v) for v in v4) and all(sum(v) % 2 == 0 for v in zip(*v4)),
+          "Klein four peripheral relation")
+    for a, b in product(range(2), repeat=2):
+        check(any((a*x+b*y) % 2 == 0 for x, y in v4), "missing Klein character")
     for p in range(2, 101):
         check(sum([1]*p) % p == 0 and 1 % p, "cyclic monodromy")
+        d = 3 if p % 2 else 2
+        images = [1]*3 + [1, -1]*((p-3)//2) if p % 2 else [1]*p
+        check(len(images) == p and sum(images) % d == 0 and
+              all(x % d for x in images), "low-degree cyclic monodromy")
+
+    # S3 acts on the three letters. Its three-cycle fixes just the
+    # diagonal line, disjoint from the sum-zero plane in characteristic zero.
+    def compose(a, b):
+        return tuple(a[j] for j in b)
+
+    a, b, unit = (1, 0, 2), (0, 2, 1), (0, 1, 2)
+    ab, ba = compose(a, b), compose(b, a)
+    comm = compose(ab, ab)
+    check(len({unit, a, b, ab, ba, compose(ab, a)}) == 6, "generation of S3")
+    check(compose(a, a) == compose(b, b) == unit, "involutions")
+    check(compose(comm, ab) == unit and len({0, ab[0], comm[0]}) == 3,
+          "transitive peripheral cycle")
     # Represent Gaussian integers by 2 x 2 blocks. Matrix operations below
     # are exact modulo P. All generator and commutator entries lift to
     # 0 or +/-1.
@@ -253,7 +329,42 @@ def covering_checks():
     comm = mul(mul(i, j), mul(invert_det(i)[0], invert_det(j)[0]))
     check(comm == center and mul(comm, center) == eye(4), "peripheral relation")
     check(invert_det(lin((1, center), (-1, eye(4))))[1], "peripheral fixed vector")
-    print("PASS  cyclic and quaternion peripheral obstructions")
+    print("PASS  Klein four, cyclic, symmetric and quaternion examples")
+
+
+def plane_checks():
+    def multiply(x, y):
+        a, b, c, d = x
+        e, f, g, h = y
+        return a*e+b*g, a*f+b*h, c*e+d*g, c*f+d*h
+
+    def inverse(x):
+        a, b, c, d = x
+        check(a*d-b*c == 1, "unimodular representative")
+        return d, -b, -c, a
+
+    u, v = (1, 1, 0, 1), (1, 0, -4, 1)
+    half = (1, F(1, 2), 0, 1)
+    conj = multiply(multiply(half, v), inverse(half))
+    check(conj == tuple(-a for a in inverse(multiply(u, v))), "half-turn")
+    vv, vuv = multiply(v, v), multiply(multiply(v, u), v)
+    residues = []
+    for a, b, c, d in (vv, inverse(vv), vuv, inverse(vuv)):
+        check(abs(c) == 8 and a == d, "label eight")
+        residues.append(a*(c//8) % 8)
+    check(sorted(residues) == [1, 3, 5, 7], "label-eight classes")
+    # The diagonal phases at pi are eighth roots, paired by negation.
+    check(sorted((j+4) % 8 for j in residues) == sorted(residues), "phase sum")
+    check(multiply(multiply((0, 1, 1, 0), (1, 0, 0, -1)), (0, 1, 1, 0))
+          == (-1, 0, 0, 1), "exchanged lines")
+    for n in range(2, 514):
+        m = 2 if n % 2 else 1
+        check(m < n and (n+m) % 2 and (n-m) % 2, "lower odd response")
+    for n in range(-256, 257):
+        m = -1 if n % 2 else 0
+        check((n-m) % 2 == 0 and (m == n or abs(3*m+1) < abs(3*n+1)),
+              "first exchange frequency at beta=1/3")
+    print("PASS  half-turn, label eight, 512 reflection and 513 rotation indices")
 
 
 def gamma(z):
@@ -324,9 +435,12 @@ def threshold_diagnostic():
 if __name__ == "__main__":
     derivatives()
     rotation_and_labels()
+    ordered_weights()
+    repetition_coefficients()
     switches()
     matrix_checks()
     covering_checks()
+    plane_checks()
     gamma_diagnostic()
     threshold_diagnostic()
     print("Finite checks passed. No formal or numerical proof of spectral absence is implied.")
