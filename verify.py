@@ -693,7 +693,33 @@ def weyl(chi, r, q, twist, b_scale, j):
     # The right boundary of log|phi| gives -2 log b times T/(2 pi).
     right_weight = F(-2, 2)
     check(right_weight == -1, "right boundary normalization")
-    return (quad, log_coeff, lin_coeff, F(2 ** q) * twist * b_scale, j)
+    return (quad, log_coeff, lin_coeff, F(2 ** q) * twist * b_scale, -right_weight * j)
+
+
+def check_strip_boundary():
+    """Count turns over one period for a unitary scalar model of the strip."""
+    # w = 2**(1-2s), phi = w**j (w-a)/(1-a*w), 0 < a < 1.
+    # On x = Re(s)-1/2 the radius is 2**(-2*x). Traverse a period
+    # pi/log 2 starting at half a period, away from the zero.
+    # Then w-c crosses the positive real ray at w = +/-radius
+    # if w > c. The imaginary velocity there has the sign of -w.
+    def turns(radius, c):
+        return int(-radius > c) - int(radius > c)
+
+    def winding(radius, j, a):
+        return j * turns(radius, 0) + turns(radius, a) - turns(radius, 1 / a)
+
+    left, right = F(1), F(1, 16)  # x = 0, 2
+    for j in (1, 2, 3):
+        # The leading denominator is b=2**j. In one period T log(2)/pi=1.
+        boundary = -weyl(1, 1, 1, 1, 1, j)[4]
+        for a in (F(1, 3), F(1, 2), F(3, 4)):
+            # Horizontal edges cancel. Only w=a lies in the open annulus.
+            check(winding(right, j, a) - winding(left, j, a) == int(right < a < left),
+                  "upward right edge minus upward left edge counts the zero")
+            check(winding(right, j, a) == boundary,
+                  "right boundary contributes -T log(b)/pi per period")
+    print("PASS  exact strip boundary signs by winding over one period")
 
 
 def combine(x, y):
@@ -793,6 +819,30 @@ def check_clusters():
     print("PASS  exact cluster trace, Sylvester, rank and resultant tests")
 
 
+def check_distinct_frequencies():
+    """Two nonorthogonal columns of a finite pencil K + iz B*B - z^2 I."""
+    half = F(1, 2)
+    k = complex_block(((F(5, 4), 1), (1, F(21, 4))), ((0, -half), (half, 0)))
+    b = complex_block(((1, 0),), ((0, -1),))
+    u = complex_block(((1, 1), (0, 1)))
+    z = complex_block(((1, 0), (0, 2)), scale(half, eye(2)))
+    imag = complex_block(scale(0, eye(2)), eye(2))
+    c = mul(b, u)
+    g, d = mul(transpose(u), u), mul(transpose(c), c)
+    inv = complex_block(((2, -1), (-1, 1)))
+    check(k == transpose(k) and mul(g, inv) == eye(4), "pencil and mass Gram")
+    check(add(mul(k, u), mul(imag, transpose(b), c, z)) == mul(u, z, z),
+          "invariant pair at frequencies 1 and 2")
+    check(g[0][1] != 0 and d[0][1] != 0, "nonzero off-block Gram entries")
+    check(subtract(mul(g, z), mul(transpose(z), g)) == mul(imag, d),
+          "Sylvester identity across frequency blocks")
+    # A realified trace counts each real diagonal entry twice.
+    separate = sum(d[i][i] / F(g[i][i]) for i in range(2))
+    check(trace(mul(inv, d)) / F(2) == separate == 2 * (z[2][0] + z[3][1]),
+          "joint and separate widths agree")
+    print("PASS  distinct frequencies with nonzero off-block Gram entries")
+
+
 def diagonal_witness(dims, r, m):
     """Return a table of rational angles in turns. No roots are rounded."""
     marks = []
@@ -879,7 +929,7 @@ def check_quartic_rank():
         z4 = scale(F(1, 2), subtract(y3, mul(z2, z2)))
         check(subtract(z4, transpose(z4)) == mul(imag, gram),
               "fourth-order width from the characteristic equation")
-    print("PASS  quartic radiation with first Fermi rank 0 and higher ranks 2, 1, 0")
+    print("PASS  finite pencil with first Fermi rank 0 and quartic ranks 2, 1, 0")
 
 
 def main():
@@ -896,12 +946,16 @@ def main():
     check_one_cusp()
     check_one_channel()
     check_tower()
+    check_strip_boundary()
     check_covers()
     check_scalar_pencil()
     check_clusters()
+    check_distinct_frequencies()
     check_angles()
     check_quartic_rank()
-    print("PASS  finite identities verified. Universal Fermi nondegeneracy is false.")
+    print("PASS  finite checks completed.")
+    print("MANUSCRIPT CONCLUSION  Universal Fermi nondegeneracy is false "
+          "(cyclic covers, Section 17).")
 
 
 if __name__ == "__main__":

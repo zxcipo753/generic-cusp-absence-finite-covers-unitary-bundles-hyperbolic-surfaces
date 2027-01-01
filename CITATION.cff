@@ -1,7 +1,7 @@
 cff-version: "1.2.0"
 message: "Please cite the article below when using the manuscript or its companion checks."
 type: software
-title: "Generic absence of Maass cusp forms on finite covers unramified after filling and in finite-image unitary bundles with an ordinary cusp"
+title: "Generic absence of Maass cusp forms on finite covers unramified after filling and in fixed unitary bundles with an ordinary cusp"
 version: "1.2.0"
 date-released: "2026-12-29"
 authors:
@@ -29,7 +29,7 @@ keywords:
   - Weyl law
 preferred-citation:
   type: article
-  title: "Generic absence of Maass cusp forms on finite covers unramified after filling and in finite-image unitary bundles with an ordinary cusp"
+  title: "Generic absence of Maass cusp forms on finite covers unramified after filling and in fixed unitary bundles with an ordinary cusp"
   authors:
     - family-names: Peng
       given-names: Qian

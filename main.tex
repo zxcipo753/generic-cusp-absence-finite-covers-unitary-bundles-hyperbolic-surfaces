@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks,unicode,bookmarksnumbered]{hyperref}
 \hypersetup{
-  pdftitle={Generic absence of Maass cusp forms on finite covers unramified after filling and in finite-image unitary bundles with an ordinary cusp},
+  pdftitle={Generic absence of Maass cusp forms on finite covers unramified after filling and in fixed unitary bundles with an ordinary cusp},
   pdfauthor={Qian Peng and Peiwei Wu},
   pdfsubject={Spectral theory of finite-area hyperbolic surfaces},
   pdfkeywords={Maass cusp forms, hyperbolic surfaces, finite covers, unitary local systems, Teichm\"uller space, spectral deformation, scattering resonances}}
@@ -29,7 +29,7 @@
 \allowdisplaybreaks[1]
 \title{\vspace{-1.5em}Generic absence of Maass cusp forms\\[.15em]
   \Large on finite covers unramified after filling\\
-  and in finite-image unitary bundles with an ordinary cusp}
+  and in fixed unitary bundles with an ordinary cusp}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
 \date{December 29, 2026; revised January 1, 2027}
 \begin{document}
@@ -42,23 +42,32 @@ a generic finite-area hyperbolic metric admits no Maass cusp forms
 on any finite cover unramified after filling. Both exceptional types
 always have infinitely many cuspidal eigenvalues. We determine the
 least degrees forcing infinite cuspidal spectrum when ramification is
-allowed. For \(2g+p\ge5\) we prove absence for each fixed unitary
-bundle with an ordinary cusp, simultaneously for all such finite-image
-bundles. We also treat small types, orthogonal planes and three-sheeted
+allowed. For \(2g+p\ge5\) we prove generic absence for each fixed
+finite-dimensional unitary system of arbitrary image with identity
+holonomy at some cusp. A single generic set of base metrics works for
+all such finite-image systems and any prescribed countable family of
+other such systems. We also treat small types, orthogonal planes and three-sheeted
 covers. The proof separates shifted collar frequencies and detects odd
 states on a second passage across the collar.
 
-One fixed Fenchel--Nielsen Gaussian gives these conclusions probability
-one. Analytic sublevel estimates and a matrix radiation identity control
-small resonance widths even at multiple eigenvalues. On spheres with
-at least five punctures we prove joint almost-sure absence on specified
-strata with no ordinary cusp. For \(p\ge2\) or rank at least two,
-unrestricted product Haar sampling removes all channels almost surely.
-For every fixed surface and system we obtain the joint
-Weyl law for discrete eigenvalues and scattering poles through the
-linear term with remainder \(O(T/\log T)\), without a spacing
-assumption. Cyclic covers can increase the area while leaving the
-entire scattering pole divisor unchanged.
+The fixed Fenchel--Nielsen Gaussian has the same null sets as local
+Lebesgue measure. In real analytic families with dense absence and
+constant dimensions \(d_j\) of the peripheral fixed spaces, we obtain
+local, non-effective power bounds for small widths at positive
+frequencies bounded away from zero, including at multiplicity.
+On a sphere with \(p\ge5\) punctures and rank \(r\ge2\), prescribe
+\(0\le d_j<r\) with some \(d_j=0\) and \(\sum_j d_j\ge r\).
+On each nonempty such stratum of peripheral tuples with product
+identity we prove joint almost-sure absence for the Gaussian times
+any smooth probability on the stratum. Unrestricted Haar sampling
+on free generators removes all channels almost surely for \(p\ge2\)
+or \(r\ge2\).
+
+We give a new proof of the scalar joint Weyl law and extend it to
+every fixed finite-dimensional unitary system. The count includes the
+discrete spectrum and positive-height scattering poles through the
+linear term with the known scalar remainder \(O(T/\log T)\).
+Cyclic covers can increase the area while preserving the pole divisor.
 \end{abstract}
 
 \section{Introduction}\label{sec:1}
@@ -72,9 +81,9 @@ After filling, the local map is \(z\mapsto z^d\).
 
 \noindent\emph{Revision of January 1, 2027 (version 1.2.0).}
 The first release was on December 29, 2026. This revision adds a fixed
-Gaussian probability and quantitative radiation bounds, a joint theorem
-for punctured spheres without an ordinary cusp, an unconditional joint
-resonance Weyl law and counterexamples to universal dissolution.
+Gaussian probability and local radiation bounds, a joint theorem
+on certain strata of punctured spheres without an ordinary cusp,
+a unitary joint Weyl law and counterexamples to universal dissolution.
 
 Let \(S_{g,p}\) be an oriented connected surface of genus \(g\) with
 \(p\ge1\) punctures and \(2g-2+p>0\). We write \(\Teich_{g,p}\) for
@@ -175,7 +184,12 @@ even when the two signed frequencies lie in different fiber lines.
 
 \subsection{Relation to spectral deformation}
 The Phillips--Sarnak problem concerns the fate of discrete eigenvalues
-under deformation of a finite-area surface \cite{PS85,PS}. The
+under deformation of a finite-area surface \cite{PS85,PS}.
+R.~Phillips developed perturbation theory \cite{PhP} and scattering
+theory \cite{PhS} for twisted automorphic functions. Here the twists
+are fixed in Theorem~\ref{thm:bundle} and may vary analytically with
+constant peripheral fixed-space dimensions in
+Section~\ref{sec:probability}. The
 finiteness prediction in \cite{Sa} concerns the scalar spectrum
 in the ambient Teichm\"uller space. Here the allowed deformations
 of a cover come from the base. For each fixed metric the passage to
@@ -190,8 +204,9 @@ Above and at \(1/4\) the two power solutions of the mean equation
 combination. Thus the absence assertion excludes all eigenvalues
 there. Below \(1/4\) it still allows residual eigenfunctions with
 nonzero means. Judge and Phillips \cite{JP} treat dissolution in a
-multiple eigenspace, and Petridis and Risager \cite{PR} derive
-higher-order radiation tests. A nonzero coupling of a single vector
+multiple eigenspace, and Petridis and Risager
+\cite[Theorem~3.1, (3.1)]{PR} give a higher-order law for the
+weighted mean of the branches. A nonzero coupling of a single vector
 leaves open the possibility that a different vector at the same
 eigenvalue satisfies all the cusp conditions. For a one-parameter
 family of hyperbolic triangles, Hillairet and Judge
@@ -203,7 +218,7 @@ topological bound. A connected three-sheeted cover of \(S_{0,4}\)
 with at least one peripheral permutation other than a three-cycle
 has total ramification at most six, by parity. Riemann--Hurwitz
 gives filled genus at most one. Huxley and Otal's result
-(see \cite[arXiv version, Proposition~1.2]{Mon}) already excludes
+(see \cite[Proposition~1.2 in arXiv v1]{Mon}) already excludes
 cuspidal eigenvalues at or below \(1/4\) on such a cover for
 every metric. Our generic assertion also treats the embedded spectrum.
 
@@ -212,8 +227,9 @@ criterion for infinite discrete spectrum. It conflicts with the scalar conclusio
 on an open family of four-punctured spheres. Appendix~\ref{sec:popov}
 exhibits this family and compares the two counting formulas in that
 argument. The comparison also appears in \cite[\S17.1]{PW} and
-\cite[\S11.1]{WP}. Here we derive the joint counting formula
-independently in Theorem~\ref{thm:weyl}.
+\cite[\S11.1]{WP}. Popov's separate scalar joint count
+\cite[Corollary~2, (3.8)]{Po} agrees with the specialization of
+Theorem~\ref{thm:weyl}, including the remainder.
 
 \subsection{From characters to unitary representations}
 The preprints \cite{PW,PWmany,WP,WPtwo} give historical context.
@@ -332,32 +348,39 @@ gives one scattering channel. An ordinary cusp has \(d_j=r\).
 Fix a labelled pants decomposition with seam origins and twists
 in length units, once for all systems and energies. For \(h=3g-3+p\)
 use the global Fenchel--Nielsen coordinates and probability
-\begin{equation}\tag{G}\label{eq:gaussian}
+\begin{equation*}\tag{G}\label{eq:gaussian}
  \begin{aligned}
  x&=(\log\ell_1,\ldots,\log\ell_h,\tau_1,\ldots,\tau_h)\in\RR^{2h},\\
  d\mu(x)&=(2\pi)^{-h}\exp(-|x|^2/2)\,dx .
  \end{aligned}
-\end{equation}
+\end{equation*}
 At \(h=0\) take unit mass at the unique point.
 
 \begin{main}[Fixed probability]\label{thm:gaussian}
-For the positive cases of Theorems~\ref{thm:cover}--\ref{thm:plane}
+The base law~\eqref{eq:gaussian} and local Lebesgue measure have
+the same null sets. For the positive cases of Theorems~\ref{thm:cover}--\ref{thm:plane}
 and Corollary~\ref{cor:abelian}, the probability of absence at all
 energies is one under~\eqref{eq:gaussian} on the base. One event
 suffices for all eligible covers, all eligible finite-image systems
 and any prescribed countable list of other eligible systems.
 
-More generally, in the analytic families of
-Section~\ref{sec:probability}, dense absence implies local power
-bounds for small singular values of the cluster test. On compact
-parameter sets and compact positive frequency intervals, the measure
-of parameters admitting an outgoing root of width at most \(\delta\)
-is \(O(\delta^\eta)\) for some \(\eta>0\), for locally bounded
-parameter densities.
+In the analytic families of Section~\ref{sec:probability} with
+constant \(d_j\), dense absence implies local power bounds for
+small singular values of the cluster test. If absence is dense in
+a real analytic family with fixed peripheral dimensions \(d_j\),
+then for every compact subset \(K\) of that family, every compact
+frequency interval \(I\subset(0,\infty)\) bounded away from zero
+and every locally bounded parameter density, the measure of
+parameters in \(K\) admitting an outgoing root with frequency in
+\(I\) and width at most \(\delta\) is \(O(\delta^\eta)\) for some
+\(\eta>0\).
 \end{main}
 
 Here a root has parameter \(s=1/2+iz\), frequency \(\Re z\) and
-width \(\Im z\). Real roots count in the sublevel event.
+width \(\Im z\). Real roots count in the sublevel event. Both power
+bounds are local and non-effective. We assert no uniform exponent
+over unbounded energies, shrinking holonomy gaps or the whole
+noncompact parameter chart.
 Section~\ref{sec:radiation} proves a trace identity and a separate
 rank test for the survival of even one direction in a cluster.
 
@@ -379,8 +402,8 @@ probability one for \(\mu\) times any smooth probability on
 
 In Section~\ref{sec:spheres} we find a direct sum of characters
 in each component by quasi-Hamiltonian convexity. The conclusion
-concerns pairs of metrics and representations. An individual
-representation can lie in an exceptional slice.
+concerns pairs of metrics and unquotiented tuples on the stated
+strata. An individual representation can lie in an exceptional slice.
 
 To count poles use width-one coordinates, incoming coefficient \(a\)
 and mean \(y^s a+y^{1-s}S(s)a\). Put \(\varphi(s)=\det S(s)\).
@@ -398,43 +421,54 @@ eigenvalues, in \(N\) and use pole orders in \(R\).
 Let \(A\) be the product of \(|1-\omega|\) over the eigenvalues
 \(\omega\ne1\) of all \(H_j\), with multiplicities. Define \(b\) by
 the absolutely convergent determinant expansion for \(\Re s>1\),
-\begin{equation}\tag{S}\label{eq:denominators}
+\begin{equation*}\tag{S}\label{eq:denominators}
  \varphi(s)=
  \left(\sqrt\pi\,\frac{\Gamma(s-1/2)}{\Gamma(s)}\right)^q
  \sum_{j\ge1}a_j b_j^{-2s},\qquad
  0<b=b_1<b_2<\cdots .
-\end{equation}
+\end{equation*}
 Here \(b\) is the least product denominator with nonzero coefficient
 after collecting equal denominators. Empty products are one. For
 \(q=0\) set \(\varphi=1,\ b=1\).
 
 \begin{main}[Joint Weyl law with a sharp cutoff]\label{thm:weyl}
+The scalar formula of Popov \cite[Corollary~2, (3.8)]{Po}, with
+the positive-height cutoff \(0<\Im s\le T\) and error
+\(O(T/\log T)\), extends as follows.
 For every fixed metric and finite-dimensional unitary system,
-\begin{equation}\tag{W}\label{eq:joint}
+\begin{equation*}\tag{W}\label{eq:joint}
  \begin{aligned}
  N(T)+R(T)
   &=\frac{rV}{4\pi}T^2-\frac q\pi T\log T\\
   &\quad+\frac{T}{\pi}\bigl(q(1-\log 2)-\log A-\log b\bigr)
        +O(T/\log T).
  \end{aligned}
-\end{equation}
+\end{equation*}
 The constant may depend on the metric and system. There is no spectral
 spacing hypothesis. In the absence of cusp forms the same expansion
 holds for \(R(T)\) alone.
 \end{main}
 
-The proof in Section~\ref{sec:weyl} uses Green's identity and a
-one-dimensional minimum principle. Section~\ref{sec:examples} shows
-how much of the count can remain discrete, even in the presence of
-channels. The scalar specialization of~\eqref{eq:joint} also locates
-the linear term in Appendix~\ref{sec:popov}.
+The trivial line has \(r=1,\ q=p,\ A=1\). For the earlier strip
+count see Selberg \cite[(1.8), (2.4)]{Sel} and Bonthonneau
+\cite[Theorem~3]{Bon}. With \(b^{-2s}=e^{-s\ell_*}\) the latter
+prints \(+\ell_*T/(2\pi)\), whereas the right boundary in
+\eqref{eq:right-boundary} contributes \(-T\log b/\pi\).
+Appendix~\ref{sec:popov} compares the conventions.
+
+Section~\ref{sec:weyl} gives a new proof using Green's identity and a
+one-dimensional minimum principle. It allows arbitrary unitary image
+and partial or absent channels, retaining \(-T\log A/\pi\) even
+when \(q=0\). Venkov and Zograf give the unitary trace formula
+\cite[Theorem~1.1]{VZ} and the induced scattering determinant
+formula \cite[Theorem~3.2]{VZ} illustrated in Section~\ref{sec:cyclic}.
 
 \section{Spectral clusters along a pinching ray}\label{sec:2}
 
 \subsection{The missing mean equations}
 Write \(Q(u,v)=\int\langle\nabla u,\nabla v\rangle\,dA\) for the Dirichlet form of the
 flat connection. Pairings are linear in the first variable. We use the mean truncation of
-the pseudo-Laplacian construction \cite{CdV}.
+the pseudo-Laplacian construction \cite[Theorems~1 and~2]{CdV}.
 
 Truncate the mean at each cusp by restricting the energy form to sections of \(H^1\) with
 mean identically zero above a fixed high cut. Use its closure in \(L^2\) as ambient space.
@@ -456,8 +490,9 @@ Thus the existence of a cusp eigenvector in a cluster of dimension \(m\) is equi
 \begin{equation}\label{eq:1}
  \operatorname{rank}\operatorname{col}_{0\le j<m}(CT^j)<m.
 \end{equation}
-The kernel of the stack is invariant by Cayley--Hamilton, so a nonzero kernel contains an
-eigenvector. It is essential to test linear combinations. For instance the row \((1,1)\)
+The stack is the observability matrix of the pair \((C,T)\)
+\cite[\S15.9]{Hes}. Its kernel is \(T\)-invariant by Cayley--Hamilton, so a
+nonzero kernel contains an eigenvector. It is essential to test linear combinations. For instance the row \((1,1)\)
 detects both coordinate vectors but kills their difference.
 
 \subsection{Metric dependence and continuation}
@@ -488,7 +523,12 @@ invert the shifted coercive form by a Neumann series. The Riesz projection, obta
 integrating the resolvent on a separating contour, is analytic into the form domain. The
 rows above are therefore analytic in a local frame. We use the one-parameter analytic
 perturbation theorem for self-adjoint families with compact resolvent
-\cite[Ch.~VII]{Kato}.
+\cite[Ch.~VII, Theorem~3.9 and \S4]{Kato}.
+
+For the one-parameter dichotomy and the passage from one witness
+to generic absence on a family of triangles, see Hillairet and Judge
+\cite[Proposition~3.8, Remark~3.9 and Theorem~4.11]{HJ}. Here the
+observation can have several rows, even on a single eigenspace.
 
 \begin{prop}[Cluster criterion]\label{prop:cluster}
 Consider a countable family of systems, with or without ordinary cusps. For each, cover
@@ -650,7 +690,7 @@ when
  \frac{\Gamma((s+j+\sigma ik/\ell)/2)}
       {\Gamma((1-s+j+\sigma ik/\ell)/2)}.
 \end{equation}
-Indeed the Gauss connection formula at argument one \cite[Ch.~15]{DLMF} gives a constant
+Indeed the Gauss connection formula at argument one \cite[(15.8.4)]{DLMF} gives a constant
 term and a term in \(\cos(\ell y)\). Their denominators have the two gamma products with
 shifts 1 and 0 respectively. Cancelling the latter term for Neumann and the former for
 Dirichlet yields~\eqref{eq:4}.
@@ -715,7 +755,7 @@ Write \(q=(q_1,\ldots,q_d)\) and \(w_k=q^{\nu(k)}\). Physically
 For rational shifts one may take \(d=1\), \(\alpha_1=1/N\) for
 a common denominator \(N\). Write \(b_+=b_0\), \(b_-=b_1\).
 Applying reflection to the gamma factors with \(-ik/\ell\)
-in~\eqref{eq:4} and then duplication \cite[Ch.~5]{DLMF} gives
+in~\eqref{eq:4} and then duplication \cite[(5.5.3), (5.5.5)]{DLMF} gives
 \begin{equation}\label{eq:7}
  \begin{aligned} b_\pm&=b_*\frac{1\pm e^{i\pi s}w_k}{1\mp e^{-i\pi s}w_k},\\
  b_*&=-\left(\frac{\ell}{2i}\right)^{2s-1}
@@ -743,7 +783,7 @@ reference the zero-length background is
                        \frac{\Gamma(3/2-s)}{\Gamma(s+1/2)} .
 \]
 This follows from the gamma ratio in~\eqref{eq:7} or the two leading powers of the
-decaying Bessel solution \cite[Ch.~10]{DLMF}. For a bounded spectral neighborhood take \(k_0Y_0\) larger than
+decaying Bessel solution \cite[(10.25.2), (10.27.4), (10.31.2)]{DLMF}. For a bounded spectral neighborhood take \(k_0Y_0\) larger than
 the square root of the largest absolute energy there, with \(k_0\) the smallest nonzero
 absolute frequency over the finitely many ends under consideration.
 At zero length the nonconstant Dirichlet tail form is then coercive
@@ -910,12 +950,12 @@ identically zero. Compact regions can be joined to a point just above 1 using a
 sufficiently high cut.
 
 Write \(T\) for the old rows of the new incoming columns, \(S_0\) for the new rows. If
-each new fixed space has dimension \(r\), the test for the absence of a limiting kernel at
+each tip fixed space has dimension \(d_{\mathrm{tip}}\), the test for the absence of a limiting kernel at
 real \(s>1\) is full column rank for all \([x:y]\) of
 \begin{equation}\label{eq:9}
  \begin{pmatrix}T\\ xI-yKS_0\end{pmatrix}.
 \end{equation}
-For \(r=0\) this just means absence of a negative eigenfunction. The full-rank condition
+For \(d_{\mathrm{tip}}=0\) this just means absence of a negative eigenfunction. The full-rank condition
 for every phase is open by compactness of the projective line. We need a single energy at
 which it holds. In particular the point \(x=0\) must be tested even if the physical phases
 stay bounded.
@@ -924,13 +964,13 @@ stay bounded.
 \begin{lemma}\label{lem:handle}
 Fix a nonseparating cut and suppose an ordinary old cusp is present.
 Assume \(2g-2+p\ge3\), or \((g,p)=(1,2)\) with either both old
-cusps ordinary or \(r=0\). Then there is a
+cusps ordinary or \(d_{\mathrm{tip}}=0\). Then there is a
 nonempty open set of cut metrics for which~\eqref{eq:9} has full column rank for all
 phases at some real \(1<s<3/2\).
 \end{lemma}
 \begin{proof}
-If \(r=0\), every cut metric works at negative energy, including in type
-\((1,2)\) with only one ordinary cusp. Suppose \(r>0\).
+If \(d_{\mathrm{tip}}=0\), every cut metric works at negative energy, including in type
+\((1,2)\) with only one ordinary cusp. Suppose \(d_{\mathrm{tip}}>0\).
 Separate one tip \(a\) and an ordinary old cusp \(o\) on a pant \(P\).
 The other tip \(b\) belongs to the complementary surface \(Z\) of
 type \((g-1,p+1)\). For now let the auxiliary seam between \(P\)
@@ -983,7 +1023,7 @@ On a sphere put \(o\) and a second old cusp on \(P\), with opposite
 side \(Y\). Let \(H\) be the tip holonomy on \(P\), inverse up to
 conjugacy to that on \(Y\). Equation~\eqref{eq:10} gives the same
 witness for a generic \(Y\) with at least four cusps. If \(Y\) is a
-pant, we use either \(r=0\) or the trivial system, for which the
+pant, we use either \(d_{\mathrm{tip}}=0\) or the trivial system, for which the
 scalar return \(D\) is positive. These tests do not constrain the
 gluing twist.
 
@@ -1015,8 +1055,10 @@ an open set, successive overlapping disks would propagate it to the witness.
 In each chart of this finite reduction choose a scalar consequence \(F(\ell,q,s)=0\)
 independent of the phase, with \(F(0,0,\cdot)\) not identically zero. It can also be a
 minor of the free problem without matching if that problem is injective somewhere. Choose
-a disk around a possible limiting \(s_0\) with no other limiting zero and none on the
-circle. Physical errors are \(O(\ell^2)\) by Section~\ref{sec:3}.
+a disk around a possible limiting \(s_0\) containing no other zero of
+\(F(0,0,\cdot)\), with a closed annulus about its circle free of
+zeros. The reduction is holomorphic on a neighborhood of the closed
+disk. Physical errors are \(O(\ell^2)\) by Section~\ref{sec:3}.
 
 The bounded branch of Section~\ref{sec:2}, with \(s\) chosen continuously on the real
 segment \([1/2,1]\) and the upper critical line, has a single limit by discreteness and
@@ -1196,10 +1238,13 @@ on the common zero set, including at the double exponent.
 
 \subsection{A common root condition}
 
-For the moving case use the finite matrix for the zero-data problem. At \(\ell=q=0\) some
-maximal minor \(f(s)\) is not identically zero by compact truncation at all ends. Take a
-circle around \(s_0\) on which it does not vanish, enclosing just that limiting zero.
-Continue this minor as parameters change. If \(D_j\) are all maximal minors, the
+In Section~\ref{sec:5}, a kernel at some phase forced \(F=0\).
+That scalar equation alone does not impose zero data. For the
+moving root, after the flux argument we select a maximal
+minor \(f\) of the zero-data matrix, nonidentically zero in \(s\)
+at \(\ell=q=0\) by compact truncation at all ends. Choose its own
+circle about \(s_0\), enclosing just that limiting zero, possibly
+smaller than the circle for \(F\). If \(D_j\) are all maximal minors, the
 coefficients in independent variables \(u_j\) of
 \begin{equation}\label{eq:15}
                 \prod_{f(s_i)=0\ \mathrm{inside}}
@@ -1213,6 +1258,25 @@ first term on the physical ray would preclude even a sequence of zeros there. Th
 from Section~\ref{sec:5} thus forces all of them to vanish for independent \(q,\ell\) on
 the upper sector. For the constant case use the fixed minors directly, with the phase
 conventions above.
+
+\paragraph{Choices retained through finite switches.}
+Fix the cut, the closed spectral disk and a thin closed annulus
+about its circle on which the limiting \(f\) is bounded away from
+zero. On a neighborhood of the disk keep the same core \(H^1\)
+domain, trace spaces, mean variables and complementary range
+elimination of Section~\ref{sec:4}. Both backgrounds have the same
+limit. For each finite sequence of switches the summable bound below
+makes the perturbation small in \(H^{1/2}\to H^{-1/2}\) norm on
+each corresponding sector of opening \(>\pi\). Hence the complementary
+inverse stays bounded on the disk and \(1/f\) on the annulus.
+Cauchy's estimate there controls \(f_s\) on the circle. Thus the same
+contour computes the products with multiplicity at every step, with
+the factorial bounds of Lemma~\ref{lem:sector} for each fixed Taylor
+coefficient. The length radius and the polydisk for transmission and
+all switch tuples may shrink with the finite list, the limiting root
+and the twist. No common radius over repetition counts is used.
+At fixed energy only the complementary inverse and the minors are
+needed, with no projection in \(s\).
 
 \subsection{Switching the sector of the background solution}
 
@@ -1285,13 +1349,13 @@ For example, the coefficient at \(j=2\) can act only on slots 1 and 2,
 when present. The order of the occupied slots is the order of the
 actual frequencies, even when they are incommensurable.
 
-Write \(F(B)\) for any of the vanishing identities with logarithmic
+Write \(\mathcal I(B)\) for any of the vanishing identities with logarithmic
 change \(B\) at the background ratios, keeping \(q\) as a parameter.
 For any \(j_1,\ldots,j_h\ge1\) we have
 \[
  [L_1\cdots L_h]\,[r_1^{j_1}\cdots r_h^{j_h}]\,
- F\left(\sum_{a=1}^h L_a X(r_a)\right)
-       =D^h F(0)[X_{j_1},\ldots,X_{j_h}]=0 .
+ \mathcal I\left(\sum_{a=1}^h L_a X(r_a)\right)
+       =D^h \mathcal I(0)[X_{j_1},\ldots,X_{j_h}]=0 .
 \]
 Indeed the inner coefficient is polynomial in the repetition counts
 and vanishes on their entire nonnegative integer grid by~\eqref{eq:17}.
@@ -1334,20 +1398,27 @@ to the slope increments at \(q=0\) is triangular and invertible.
 \subsection{Changing variables at an unknown root}
 
 The Jacobian depends on \(s\). Inverting it at a preassigned energy would leave open
-whether the prescribed slopes occur at a common root. In the moving case the common zero
-set of the minors near \((s_0,z=0,q=0)\) projects onto a neighborhood in \((z,q)\), with
-finite fibers by \(f\). It has complex dimension at least \(|I_M|+1\) as a germ there. This is
-the dimension theorem for finite holomorphic maps \cite{GR}.
+whether the prescribed slopes occur at a common root. Put \(n=|I_M|\).
+In the moving case the common zero set projects onto a neighborhood
+in \((z,q)\) by~\eqref{eq:15}. The fibers are finite by \(f\), and
+the projection is proper over a small polydisk since \(f\) excludes
+zeros on the bounding circle. Only \(s_0\) lies over the origin.
+Thus the common-zero germ there has dimension \(n+1\) by the
+dimension theorem for finite holomorphic maps \cite{GR}.
 
-The local coordinate change \((s,z,q)\mapsto(s,t(s,z),q)\) preserves that dimension. The
-new projection to \((t,q)\) again has finite fibers as a germ, since at \(t=q=0\) the only
-nearby \(s\) is \(s_0\). To see the isolated fiber explicitly, the Jacobian stays
-invertible close to \(s_0\) and \(t(s,0)=0\) identically, so \(t=0\) is equivalent to
-\(z=0\) there. By preparation the projection is locally proper after shrinking the disk.
-Its analytic image has dimension \(|I_M|+1\), so contains a neighborhood. Equivalently
-use~\eqref{eq:15} again in the new coordinates to see analyticity of the image. This
-justifies prescribing constant slopes before knowing the new root. At a fixed energy the
-triangular inverse alone suffices. This proves Lemma~\ref{lem:frequency}.\hfill\(\square\)
+The biholomorphic change \((s,z,q)\mapsto(s,t(s,z),q)\) preserves
+that dimension. Its inverse satisfies \(z(s,0)=0\) since
+\(t(s,0)=0\) for every nearby \(s\). Hence the transformed minor
+\(f(s,z(s,t),q)\) at \(t=q=0\) still has the isolated zero \(s_0\).
+Choose a smaller closed disk in the inverse chart. On its circle
+the transformed minor stays nonzero for all small \((t,q)\).
+Preimages of compact parameter sets are therefore closed in the
+product with the closed disk and miss its boundary circle. This
+gives a proper projection with finite fibers. Its image is analytic
+by~\eqref{eq:15} in the new coordinates and has dimension \(n+1\),
+so is the full target germ. We may prescribe constant slopes before
+knowing the new root. At fixed energy the triangular inverse alone
+suffices. This proves Lemma~\ref{lem:frequency}.\hfill\(\square\)
 
 \subsection{Fixed energies and the handle implication}
 
@@ -1413,13 +1484,13 @@ The outgoing mean at a different cusp resulting from this source will also be us
 \subsection{The parabolic double-coset formula}
 
 We compute first at real \(s>1\). Let \(p_s(k,y)\) be the zero-length regular power
-solution of~\eqref{eq:3} with leading \(y^s\), and let \(d_k(y)\) be the decaying solution
-with leading term \(y^{1-s}\) near zero. In this section \(d_k(y)\) denotes a radial
+solution of~\eqref{eq:3} with leading \(y^s\), and let \(v_k(y)\) be the decaying solution
+with leading term \(y^{1-s}\) near zero. In this section \(v_k(y)\) denotes a radial
 function, distinct from the crossing factor in~\eqref{eq:8}. Equivalently use the
-normalized \(\sqrt y K_{s-1/2}(ky)\), and take \(d_0(y)=y^{1-s}\). Their Wronskian in the
-order \(p_s,d_k\) is \(1-2s\). The source on the parabolic cylinder produces
+normalized \(\sqrt y K_{s-1/2}(ky)\), and take \(v_0(y)=y^{1-s}\). Their Wronskian in the
+order \(p_s,v_k\) is \(1-2s\). The source on the parabolic cylinder produces
 \[
-              \frac{p_s(k,\min(y,Y_0))d_k(\max(y,Y_0))}{2s-1}
+              \frac{p_s(k,\min(y,Y_0))v_k(\max(y,Y_0))}{2s-1}
                              e^{i\kappa x}v .
 \]
 Periodize over left cosets of the source stabilizer, with factor \(\rho(\gamma)^{-1}\) on
@@ -1432,13 +1503,13 @@ precisely the original circle downstairs. Uniqueness follows from negative energ
 
 Write \(\Gamma_\infty\) for the tip stabilizer. For a returning element write
 \(\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\) up to overall sign.
-The identity double coset contributes the scalar \(g_k=p_s(k,Y_0)d_k(Y_0)/(2s-1)\) on
+The identity double coset contributes the scalar \(g_k=p_s(k,Y_0)v_k(Y_0)/(2s-1)\) on
 \(W_k\). For all others use \(c\ne0\). The cut is high enough that \(1/(c^2Y_0)<Y_0\) for
 all these elements by disjointness of the standard cusp horoballs. For output \(\eta=\pm
 k\) and input \(\kappa=\pm k\) we get
 \begin{equation}\label{eq:20}
 \begin{aligned}
- A_k &=g_k I+\frac{J(s)d_k(Y_0)^2}{2s-1}\,\mathcal{R}_k,\\
+ A_k &=g_k I+\frac{J(s)v_k(Y_0)^2}{2s-1}\,\mathcal{R}_k,\\
  (\mathcal{R}_k)_{\eta\kappa}
  &=\sum_{\substack{\Gamma_\infty\backslash\Gamma/\Gamma_\infty\\ c\ne0}}
  |c|^{-2s} e^{i(\kappa a+\eta d)/c}
@@ -1451,7 +1522,7 @@ Here \((b)_r=b(b+1)\cdots(b+r-1)\), with \((b)_0=1\). Translations on the left a
 change the phase by \(e^{i\kappa j}\) and \(e^{i\eta j}\), respectively, canceled by the
 corresponding input and output actions of \(H^{-j}\).
 
-For another nonzero output magnitude replace the second \(d_k\) by \(d_{|\eta|}\) and omit
+For another nonzero output magnitude replace the second \(v_k\) by \(v_{|\eta|}\) and omit
 the parabolic diagonal. For mean output read the amplitude, omitting the second radial
 factor. For a different cusp use its scaling matrix on the right of \(\gamma\) in the
 scalar entries, and the appropriate fixed frames for the transports. For the mean scattering block, periodizing the incoming
@@ -1479,7 +1550,7 @@ Alternatively expand in \((1+t)/2,(1-t)/2\), whose mixed moments are
 gives the derivative series.
 
 Fourier transformation with \(e^{-i\eta u}\) gives \(\Phi_s\) by integration by parts. The
-base transform is \(J(s)d_{|\eta|}(y)\) by the radial equation, decay and the leading
+base transform is \(J(s)v_{|\eta|}(y)\) by the radial equation, decay and the leading
 coefficient obtained by \(u=yv\).
 
 All operations are absolutely justified at a high cut by the series with factorial
@@ -2043,7 +2114,7 @@ or exactly two values are negative. In the latter case put one cusp
 of each sign on each pant. The two pants with their characters are
 identical, with tip value \(1\) in the trivial case and \(-1\)
 otherwise. The negative-energy witness is respectively scalar or
-has \(r=0\).
+has \(d_{\mathrm{tip}}=0\).
 
 Choose the tip origins on the seams to corresponding ordinary cusps and identify the
 two copies, absorbing any constant gluing phase into one frame.
@@ -2107,7 +2178,7 @@ a sum of characters on \(S_{0,4}\) with two ordinary cusps.
 Alternatively, if a nonseparating curve has holonomy without real
 eigenvalues, cut that curve. The two new cusps then have no real
 holonomy eigenvalues and the original ordinary cusp remains. In this
-case the witness has \(r=0\). Apply Corollary~\ref{cor:handle} in
+case the witness has \(d_{\mathrm{tip}}=0\). Apply Corollary~\ref{cor:handle} in
 either case.
 
 There are only countably many finite-image systems up to unitary equivalence. Indeed there
@@ -2457,7 +2528,7 @@ Consider an irreducible system on \(S_{0,4}\). There must be two or
 four reflections, since rotations commute. With four, a consecutive
 pair differs by more than sign, since otherwise all images commute.
 Separate this pair. Both pants then have configuration (ii) at
-their tips. In particular \(r=0\), and each pant sees the even line
+their tips. In particular \(d_{\mathrm{tip}}=0\), and each pant sees the even line
 at every frequency by the unique shortest transmission.
 
 With two reflections, at least one rotation is noncentral, since
@@ -2536,7 +2607,7 @@ block, smoothing its successive petals gives the enclosing circle
 with their ordered product. The resulting curve meets a dual handle
 loop algebraically once, so is nonseparating.
 
-This preliminary cut has \(r=0\). On \(S_{1,2}\) it gives a
+This preliminary cut has \(d_{\mathrm{tip}}=0\). On \(S_{1,2}\) it gives a
 four-punctured sphere. If an old cusp is ordinary use
 Theorem~\ref{thm:bundle} with a new noncentral rotation cusp.
 Otherwise a reflecting cusp remains and the restricted system is
@@ -2547,7 +2618,7 @@ with a new rotation cusp to obtain (i). Now \(Y\) has type
 \((g-1,p+1)\), with at least two cusps and positive complexity.
 Thus in all cases the restriction is generically cusp-free.
 To restore the handle use the proof of
-Corollary~\ref{cor:handle}. At \(r=0\) negative energy already
+Corollary~\ref{cor:handle}. At \(d_{\mathrm{tip}}=0\) negative energy already
 excludes a limiting kernel, and the curve holonomy excludes a
 parallel section. No ordinary old cusp is needed in this step.
 
@@ -2578,8 +2649,9 @@ and with Weil--Petersson volume null sets, by smooth positive densities
 and a countable atlas. The law itself depends on the pants data. No
 normalization of volume on the entire marked space is required.
 
-The first assertion of Theorem~\ref{thm:gaussian} now follows from the
-local nullity proved above. The countability argument of
+Thus the first assertion of Theorem~\ref{thm:gaussian} is a change
+of measure preserving null sets. We claim no invariant Gaussian on
+moduli and no common event for all infinite-image twists. The countability argument of
 Section~\ref{sec:11} applies to finite-image systems and to sheet
 actions, which are specified by finitely many permutations in each
 degree. Direct sums preserve simultaneous absence by projection to
@@ -2628,6 +2700,10 @@ the trace, dual to the choice in Section~\ref{sec:2}.
 
 \subsection{Analytic dependence on the representation}
 
+For deformation and scattering of twisted automorphic functions
+see R.~Phillips \cite{PhP,PhS}. Our choice of coordinates keeps the
+mean trace fixed while the nontrivial peripheral eigenvalues vary.
+
 Work on a real analytic parameter manifold of marked metrics and
 representations on which each \(d_j\) is constant. Near a given point
 a separating contour gives the analytic projection onto \(F_j\).
@@ -2659,7 +2735,8 @@ matrix and \(C\) for the trace matrix. Put
 \begin{equation}\label{eq:trace-stack}
  J=\operatorname{col}_{0\le j<m}(CT^j),\qquad f=\det(J^*J).
 \end{equation}
-The invariant-kernel argument of~\eqref{eq:1} shows that \(f=0\)
+Here \(J\) is the observability matrix for the trace. The
+invariant-kernel argument of~\eqref{eq:1} shows that \(f=0\)
 exactly when the cluster contains a cusp form. This real analytic
 function is defined even at collisions.
 
@@ -2673,6 +2750,11 @@ each relatively closed there. Taking the finitely many rank lists in
 a fixed bundle rank proves that the joint cusp event is Borel.
 
 \subsection{Sublevel estimates by divided differences}
+
+Rogers \cite[Lemma~1]{Rog} gives the sharp constant in the
+one-dimensional sublevel estimate used below. We include the
+elementary separated-point argument since any positive exponent
+on a compact chart suffices.
 
 \begin{lemma}\label{lem:sublevel}
 If \(f\) is real valued, real analytic and not identically zero on a
@@ -2719,6 +2801,10 @@ of a complex real analytic function.
 
 \subsection{One point of absence on a connected family}
 
+The one-witness principle for triangles is due to Hillairet and
+Judge \cite[Theorem~4.11]{HJ}. The analytic trace matrix allows
+the same argument with varying holonomy and several channels.
+
 \begin{prop}\label{prop:one-point}
 On a connected analytic parameter manifold as above, absence at
 one point implies dense absence and therefore generic absence.
@@ -2728,7 +2814,7 @@ Suppose some open set consists entirely of parameters with cusp
 forms. In a convex coordinate ball meeting it join a point of the
 intersection to any other point of the ball by a segment. Use
 analytic eigenbranches and frames along the segment for the compact
-problem \cite[Ch.~VII]{Kato}. The mass norm can be fixed by a positive
+problem \cite[Ch.~VII, Theorem~3.9 and \S4]{Kato}. The mass norm can be fixed by a positive
 analytic density change on the compact piece equal to one near the
 cuts. On normalized branches the differentiated form equation gives
 \[
@@ -2776,6 +2862,11 @@ extended by zero, or independent Haar handle images in rank one.
 Section~\ref{sec:haar} contrasts these laws with unrestricted sampling.
 
 \section{Scattering derivatives and radiation from a cluster}\label{sec:radiation}
+
+In the setting of twisted automorphic functions studied by
+R.~Phillips \cite{PhP,PhS}, we use the free trace to express the
+outgoing problem on a fixed form domain. This also gives a finite
+matrix for a whole cluster of roots.
 
 \subsection{The outgoing pencil and genuine poles}
 
@@ -2878,6 +2969,16 @@ arc the trace can vanish identically.
 
 \subsection{A Sylvester identity at arbitrary multiplicity}
 
+Compare the perturbation theory of Phillips and Sarnak
+\cite[Corollary~5.2]{PS}, the multiple-eigenvalue analysis of
+Judge and Phillips \cite{JP} and the higher-order mean displacement
+in the one-cusp setting of Petridis and Risager
+\cite[Theorem~3.1, (3.1)]{PR}. In our convention \(s=1/2+iz\),
+the mean displacement to the left of the line is
+\(\Im\operatorname{tr} Z/m\). We obtain an exact matrix identity at
+nearby parameters. Its trace measures total width, while a separate
+rank test decides whether even one root remains real.
+
 \begin{prop}[Cluster radiation]\label{prop:radiation}
 Suppose the cusp space at \(k>0\) has an \(M\)-orthonormal frame
 \(U_0\) of \(m\) columns. There are real analytic matrices of columns
@@ -2898,7 +2999,8 @@ A real root survives exactly when
 \end{prop}
 \begin{proof}
 Take \(U=U_0+V_1\) with \(V_1\) in the initial mass-orthogonal
-complement. Solve
+complement. Solve the invariant-pair equation for the quadratic
+pencil (for matrix polynomials see Betcke and Kressner \cite{BK})
 \[
  (Q-M/4-B^*B/2)U+i B^*B U Z-M U Z^2=0 .
 \]
@@ -2929,7 +3031,7 @@ Hilbert--Schmidt norm on the right. For \(Zv=zv\) one has
 \[
                  2\Im z\,v^*Gv=\|BUv\|^2 .
 \]
-A nonzero kernel of the stack in~\eqref{eq:radiation-rank} contains
+A nonzero kernel of the observability matrix in~\eqref{eq:radiation-rank} contains
 an eigenvector by Cayley--Hamilton. Conversely a real eigenvalue
 supplies such a vector.
 \end{proof}
@@ -2951,6 +3053,11 @@ decides this finer question.
 
 \subsection{A sublevel bound for the smallest width}
 
+Fix a compact subset \(K\) of a real analytic family with constant
+peripheral dimensions \(d_j\) and dense absence in that family.
+Take a compact frequency interval \(I\subset(0,\infty)\) bounded
+away from zero and a locally bounded parameter density.
+
 Let \(W_x(z)=\det(zI-Z(x))\). Its roots \(z_j\) all have
 \(\Im z_j\ge0\) by~\eqref{eq:width}. The resultant
 \[
@@ -2968,10 +3075,10 @@ factors are bounded, and one diagonal factor has modulus
 \]
 Dense absence makes \(|\mathcal R|^2\) nonzero somewhere on every
 connected chart. Lemma~\ref{lem:sublevel} gives the asserted power
-bound. On a compact parameter set times a compact interval in
-\((0,\infty)\) finitely many such neighborhoods cover the real
+bound. On \(K\times I\) finitely many such neighborhoods cover the real
 characteristic points. Invertibility on the remaining compact set
-excludes nearby roots there. This finishes Theorem~\ref{thm:gaussian}.
+excludes nearby roots there. Taking the minimum of the finitely many
+local exponents proves the width bound of Theorem~\ref{thm:gaussian}.
 At and below threshold Section~\ref{sec:probability} gives the
 cluster estimate without dividing by a frequency.
 
@@ -2995,6 +3102,14 @@ product relation and the fixed zero multiplicities. Put
 \begin{equation}\label{eq:total-phase}
                        r\le m\le D_0-r .
 \end{equation}
+
+This is Falbel--Wentworth \cite[Theorem~2.2]{FW}. In their notation
+\(N_0=0\) since \(H_p\) has no fixed vector, and \(N_1=q\), so
+their upper endpoint is \(r(p-1)-q=D_0-r\). Wan
+\cite[Theorem~1.1]{Wan} classifies components by total angle on the
+different open locus where \emph{every} \(d_j=0\). Here \(q\ge r\).
+We give a direct proof of the bound and use it to place an ordinary
+puncture in each diagonal character, a step toward absence for pairs.
 
 Write \(H_j=\exp(2\pi i A_j)\) with these angles as the eigenvalues
 of \(A_j\). For \(0\le t\le1\) let \(U(t)\) be the ordered product
@@ -3122,9 +3237,13 @@ boundary term determined by~\eqref{eq:denominators}.
 
 \subsection{The determinant and the trace formula}\label{sec:det-count}
 
-We use classical Eisenstein theory and the cofinite Selberg trace
-formula with finite-dimensional unitary coefficients
-\cite{Hejhal,Venkov}. There are no elliptic terms. Scattering is
+For classical Eisenstein theory see Venkov \cite[Ch.~4]{Venkov}
+and the unitary formulation in Momeni and Venkov
+\cite[(A.22)--(A.28), Theorem~A.1]{MV}. We use the cofinite Selberg
+trace formula with finite-dimensional unitary coefficients of
+Venkov and Zograf \cite[Theorem~1.1]{VZ}, also given in
+\cite[Ch.~VIII, Theorem~4.2, pp.~314--315]{Hejhal}.
+There are no elliptic terms. Scattering is
 meromorphic, unitary on the line and satisfies \(S(1-s)S(s)=I\).
 It has no nonreal poles for \(\Re s>1/2\), where a homogeneous
 outgoing state would be square integrable at nonreal energy.
@@ -3145,12 +3264,11 @@ It also bounds the denominators \(|c|\) away from zero and gives
 local finiteness with multiplicities for each cusp pair. Expand the
 determinant and collect ties to obtain~\eqref{eq:denominators}.
 Unitarity ensures that some coefficient survives. For \(q>0\) choose
-\(B>1\) so large that on \(\Re s\ge1/2+B\) the absolute sum of the
+\(B_0>1\) so large that on \(\Re s\ge1/2+B_0\) the absolute sum of the
 remaining terms is less than half the modulus of the first. The
 functional equation confines all poles counted by \(R\) to
-\(1/2-B<\Re s<1/2\), and there are only finitely many real poles
-on the left. Here \(B\) denotes a strip width, distinct from the
-trace operator in Section~\ref{sec:radiation}.
+\(1/2-B_0<\Re s<1/2\), and there are only finitely many real poles
+on the left.
 
 Set \(f(t)=(\varphi'/\varphi)(1/2+it)\), differentiating in \(s\).
 It is real and even and is the derivative of the continuous argument
@@ -3285,12 +3403,12 @@ For \(q=0\) this already proves~\eqref{eq:joint}.
 
 \subsection{A superharmonic estimate across the strip}
 
-Assume \(q>0\). On the right boundary \(x=B\) first-term dominance in
+Assume \(q>0\). On the right boundary \(x=B_0\) first-term dominance in
 \eqref{eq:denominators} gives
 \begin{equation}\label{eq:right-boundary}
  \begin{aligned}
- u(B,t)&=-\tfrac q2\log t+O(1) \qquad(t\ge2),\\
- \int_2^T u_x(B,t)\,dt&=-2(T-2)\log b+O(1).
+ u(B_0,t)&=-\tfrac q2\log t+O(1) \qquad(t\ge2),\\
+ \int_2^T u_x(B_0,t)\,dt&=-2(T-2)\log b+O(1).
  \end{aligned}
 \end{equation}
 The second line is the change of argument along that vertical line.
@@ -3302,7 +3420,7 @@ comes from \(b^{-2s}\).
 \begin{lemma}\label{lem:strip}
 For \(T\ge4\) one has
 \begin{equation}\label{eq:strip}
-         \int_{T-1}^{T+1}\int_0^B |u(x,t)|\,dx\,dt=O(\log T).
+         \int_{T-1}^{T+1}\int_0^{B_0} |u(x,t)|\,dx\,dt=O(\log T).
 \end{equation}
 \end{lemma}
 \begin{proof}
@@ -3321,13 +3439,13 @@ The logarithmic singularities are locally integrable, and factoring
 each zero shows that \(F\) is continuous. Equivalently one may
 smooth in the interior and pass to the limit.
 
-For \(0<x<B\) compare \(F\) on \([x,B+1]\) with the solution of
+For \(0<x<B_0\) compare \(F\) on \([x,B_0+1]\) with the solution of
 \(y''=a^2y\) having the same endpoint values. The one-dimensional
-minimum principle for \(-d^2/dx^2+a^2\) and \(F(B+1)\ge0\) give
+minimum principle for \(-d^2/dx^2+a^2\) and \(F(B_0+1)\ge0\) give
 \[
-             F(B)\ge F(x)\frac{\sinh a}{\sinh(a(B+1-x))}.
+             F(B_0)\ge F(x)\frac{\sinh a}{\sinh(a(B_0+1-x))}.
 \]
-By~\eqref{eq:right-boundary}, \(F(B)=O(\log T)\), so the same
+By~\eqref{eq:right-boundary}, \(F(B_0)=O(\log T)\), so the same
 bound holds uniformly for \(F(x)\). The weight is bounded away
 from zero on \(|v|\le1\). Integrate in \(x\) and use
 \(|u|\le Cx+w\).
@@ -3340,12 +3458,12 @@ By conjugation and the functional equation a zero to the right at
 The two vertical boundaries are free of zeros for \(t>1\).
 Integrating the distributional Laplacian of \(u\) across the strip
 against \(h\in C_c^\infty((1,\infty))\) gives, for zeros \(\zeta\)
-in \(0<x<B\) counted with multiplicity,
+in \(0<x<B_0\) counted with multiplicity,
 \begin{equation}\label{eq:strip-test}
  \begin{aligned}
  2\pi\sum_\zeta h(\Im\zeta)
-  &=\int h(t)\bigl(u_x(B,t)-f(t)\bigr)\,dt\\
-  &\quad+\int h''(t)\left(\int_0^B u(x,t)\,dx\right)dt .
+  &=\int h(t)\bigl(u_x(B_0,t)-f(t)\bigr)\,dt\\
+  &\quad+\int h''(t)\left(\int_0^{B_0} u(x,t)\,dx\right)dt .
  \end{aligned}
 \end{equation}
 Use a fixed smooth lower cutoff, zero up to \(2\) and one from \(3\)
@@ -3375,7 +3493,7 @@ segment through a cluster of zeros is required. The cutoff is sharp. We make no 
 For the two-sided count of poles to the left in
 \(|s-1/2|\le T\) the answer is \(2R(T)+O(T/\log T)\).
 The real poles cost \(O(1)\). The height discrepancy is bounded by
-the increment of \(N+R\) between \(\sqrt{T^2-B^2}\) and \(T\),
+the increment of \(N+R\) between \(\sqrt{T^2-B_0^2}\) and \(T\),
 which is \(O(T/\log T)\) by~\eqref{eq:joint}. In the absence of
 cusp forms the leading disk coefficient is \(rV/(2\pi)\).
 Embedded eigenvalues are excluded from this pole convention.
@@ -3419,6 +3537,13 @@ spectrum. The separate cycle means of Section~\ref{sec:permutation}
 give the same conclusion on scalar covers.
 
 \subsection{Unrestricted Haar sampling}\label{sec:haar}
+
+Zargar \cite[Corollary~4.2]{Zar} states the simultaneous exclusion
+of eigenvalue one at all cusps for unbalanced signatures, including
+the standard representation. For that representation we give a
+direct proof below. With one puncture the peripheral word is a
+product of commutators up to inversion, so its determinant is one.
+We treat this word separately, including the rank-one exception.
 
 Eliminate \(c_p\) in the surface relation and draw independent
 normalized Haar matrices on the \(2g+p-1\) free generators.
@@ -3480,7 +3605,9 @@ irrational. Their sum is integral and none is zero.
 \subsection{An irreducible system with one channel on the punctured torus}
 
 Even \(W\) equal to the whole fiber need not prevent an infinite
-embedded spectrum on an exceptional base. On \(S_{1,1}\) take
+embedded spectrum on an exceptional base. The example uses
+\(S_{1,1}\), one of the two exceptions in Theorem~\ref{thm:cover},
+and uses its elliptic involution at every metric. Take
 \[
  A=(12),\qquad D=(234),\qquad [A,D]^{-1}=(123)
 \]
@@ -3516,6 +3643,11 @@ embedding by~\eqref{eq:tailbound}. Thus every metric has infinitely
 many embedded cusp eigenvalues in this irreducible system.
 
 \subsection{Cyclic covers with unchanged scattering poles}\label{sec:cyclic}
+
+The determinant relation below specializes the induction formula
+of Venkov and Zograf \cite[Theorem~3.2]{VZ}. We compute the full
+matrix in width-one coordinates to track the factor of \(d\) and
+the contribution of the nontrivial deck sectors to the count.
 
 Let \(Y\to X\) be cyclic of degree \(d\ge2\) with \(d\mid p\)
 and each peripheral generator acting by the same full cycle.
@@ -3594,7 +3726,7 @@ spectrum accounts for the increase in area.
 
 \subsection{A degree-four tower and higher-order Fermi rank}\label{sec:tower}
 
-For a contrasting deformation start with the cyclic degree-four
+Start with the cyclic degree-four
 cover of \(S_{1,1}\) sending a handle generator to a four-cycle and
 the other to the identity. The commutator is trivial. Splitting of
 the cusp and Euler characteristic give the intermediate and top
@@ -3616,8 +3748,9 @@ sufficiently small nonzero displacements. Hence the trace
 \(\ell\ge1\) along the arc, and twice the total width has positive
 leading coefficient at order \(2\ell\) by~\eqref{eq:sylvester}.
 A countable union of null sets of directions suffices for all
-initial frequencies, with radii allowed to depend on frequency.
-This proves higher-order detection on the geometric family. This argument leaves the order \(\ell\) unspecified.
+initial frequencies. Thus the tower gives finite-order detection
+in generic directions. The radius may depend on the frequency and
+the argument does not specify \(\ell\).
 
 \paragraph{Quartic radiation.}
 For any cluster with vanishing first trace derivative, put
@@ -3671,7 +3804,8 @@ and \(0\) give ranks \(2,1,0\), respectively. The coefficient of
 For \(v\in\ker L\) the first two copies of its span form a reducing
 subspace with zero last component. Thus the rank loss in the two
 singular examples corresponds to a direction that stays real. The
-quartic coefficients here belong to the finite pencil.
+quartic ranks \(2,1,0\) are realized here only in the finite pencil.
+We make no assertion that the geometric tower realizes any of them.
 
 \appendix
 \section{Comparison with Popov's scattering criterion}\label{sec:popov}
@@ -3686,16 +3820,37 @@ the coefficients directly and exhibit the conflict with
 Section~\ref{sec:four}.
 
 \paragraph{The two coefficients.}
-Write \(F(T)=N_\Gamma(T^2+1/4)+N_R(T)\), where \(N_R\) counts only
-positive resonance ordinates, with multiplicity, as in
-\cite[(2.4), (2.8)]{Po}. Equation~(3.8) of \cite{Po} gives
+Write \(F(T)=N_\Gamma(T^2+1/4)+N_R(T)\), where \(N_R\) counts
+positive resonance ordinates \(0<\Im s\le T\) with multiplicity,
+as in \cite[(2.4), (2.8)]{Po}. Popov
+\cite[Corollary~2, (3.8)]{Po} gives the full scalar formula
 \[
  F(T)=\frac{V}{4\pi}T^2-\frac p\pi T\log T
-       +\frac{p(1-\log 2)-\log b_1}{\pi}T+o(T).
+       +\frac{p(1-\log 2)-\log b_1}{\pi}T+O(T/\log T).
 \]
-These coefficients also follow from~\eqref{eq:joint} with \(A=1\),
-independently of the argument in \cite{Po}.
-Integrating against \(2tT e^{-tT^2}\,dT\) gives the Gaussian sum of
+Our independent proof of~\eqref{eq:joint} recovers this remainder
+at \(A=1,\ r=1,\ q=p\) and treats arbitrary fixed unitary systems.
+It uses the trace formula of Venkov and Zograf
+\cite[Theorem~1.1]{VZ}. Their Theorem~3.2 gives the induced
+determinant relation illustrated in Section~\ref{sec:cyclic}.
+
+\paragraph{The strip convention and the sign.}
+For the scalar history see Selberg \cite[(0.2), (1.8), (2.4)]{Sel}.
+Bonthonneau \cite[Theorem~3 and \S3.3, (46)]{Bon} counts resonances
+in a strip including the critical line. For constant curvature in
+dimension two, a sufficiently wide strip thus counts the embedded
+eigenvalues together with the positive-height poles, up to bounded
+low terms. In \cite[(33)--(35)]{Bon} the first surviving exponential
+is \(e^{-s\ell_*}\), so \(\ell_*=2\log b_1\) by~\eqref{eq:denominators}.
+The strip theorem in that version prints \(+\ell_*T/(2\pi)\).
+With this exponential, the right edge is traversed upwards and
+its argument changes by \(-\ell_*T+O(1)\), as in
+\eqref{eq:right-boundary}--\eqref{eq:strip-test}. This yields
+\(-T\log b_1/\pi\), the sign in Popov's Corollary~2.
+
+\paragraph{Gaussian comparison.}
+For this comparison only the consequence with error \(o(T)\)
+is needed. Integrating against \(2tT e^{-tT^2}\,dT\) gives the Gaussian sum of
 \cite[(3.5)]{Po} up to \(O(1)\). Indeed a jump at \(r>0\) contributes
 its multiplicity times \(e^{-tr^2}\). The finitely many low terms cost
 \(O(1)\), as does a fixed shift in squared discrete frequencies since
@@ -3762,9 +3917,14 @@ the commutant. They compare the coefficients in
 angle construction and closed-alcove rotation in five-puncture
 examples. Finite pencils test the pairing in~\eqref{eq:fermi},
 the Sylvester map, the trace, rank and resultant identities, and
-the quartic ranks in~\eqref{eq:quartic}. The uniform
-estimates, analytic continuation, generic rank assertions and
-spectral conclusions are analytic arguments.
+the quartic ranks in~\eqref{eq:quartic}. One pencil has two distinct
+frequencies and nonzero off-block Gram entries. A separate scalar
+model checks the signs in~\eqref{eq:strip-test} by counting turns
+on both vertical edges over one period. The program computes no
+surface spectrum. Its final statement about universal Fermi
+nondegeneracy records the conclusion of Proposition~\ref{prop:cyclic}.
+The uniform estimates, analytic continuation, generic rank assertions
+and spectral conclusions rely on the proofs in the text.
 
 \section*{Author contributions and use of AI}
 \begingroup
@@ -3782,9 +3942,22 @@ Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical 
 \href{https://doi.org/10.4310/jdg/1214460860}{Lie group valued moment maps},
 \emph{J. Differential Geom.} \textbf{48} (1998), no.~3, 445--495.
 
+\bibitem{BK} T. Betcke and D. Kressner,
+\href{https://doi.org/10.1016/j.laa.2010.06.029}{Perturbation, extraction and refinement of invariant pairs for matrix polynomials},
+\emph{Linear Algebra Appl.} \textbf{435} (2011), 514--536.
+
+\bibitem{Bon} Y. Bonthonneau,
+Weyl laws for manifolds with hyperbolic cusps,
+\href{https://arxiv.org/abs/1512.05794v2}{arXiv:1512.05794v2} (2017).
+
 \bibitem{CdV} Y. Colin de Verdi\`ere,
 \href{https://doi.org/10.5802/aif.917}{Pseudo-laplaciens II},
 \emph{Ann. Inst. Fourier (Grenoble)} \textbf{33} (1983), no.~2, 87--113.
+
+\bibitem{FW} E. Falbel and R. A. Wentworth,
+\href{https://doi.org/10.1016/j.top.2005.06.003}{Eigenvalues of products of unitary matrices and Lagrangian involutions},
+\emph{Topology} \textbf{45} (2006), 65--99,
+\href{https://arxiv.org/abs/math/0506100v1}{arXiv:math/0506100v1}.
 
 \bibitem{GR} H. Grauert and R. Remmert,
 \href{https://doi.org/10.1007/978-3-642-69582-7}{\emph{Coherent Analytic Sheaves}},
@@ -3793,6 +3966,10 @@ Grundlehren der mathematischen Wissenschaften, vol.~265, Springer, Berlin, 1984.
 \bibitem{Hejhal} D. A. Hejhal,
 \href{https://doi.org/10.1007/BFb0061302}{\emph{The Selberg Trace Formula for \(\mathrm{PSL}(2,\RR)\)}},
 vol.~2, Lecture Notes in Mathematics, vol.~1001, Springer, Berlin, 1983.
+
+\bibitem{Hes} J. P. Hespanha,
+\href{https://doi.org/10.23943/9781400890088}{\emph{Linear Systems Theory}},
+2nd ed., Princeton University Press, Princeton, NJ, 2018.
 
 \bibitem{HJ} L. Hillairet and C. Judge,
 \href{https://doi.org/10.4007/annals.2018.187.2.1}{Hyperbolic triangles without embedded eigenvalues},
@@ -3817,19 +3994,32 @@ Chapters 5, 10 and 15.
 \bibitem{Mon} S. Mondal,
 \href{https://doi.org/10.1093/imrn/rnv092}{On topological upper-bounds on the number of small cuspidal eigenvalues of hyperbolic surfaces of finite area},
 \emph{Int. Math. Res. Not. IMRN} (2015), no.~24, 13208--13237,
-\href{https://arxiv.org/abs/1406.1076}{arXiv:1406.1076}.
+\href{https://arxiv.org/abs/1406.1076v1}{arXiv:1406.1076v1}.
+
+\bibitem{MV} A. Momeni and A. Venkov,
+Zeta functions and regularized determinants related to the Selberg trace formula,
+\href{https://arxiv.org/abs/1108.5659v2}{arXiv:1108.5659v2} (2012).
 
 \bibitem{PW} Q. Peng and P. Wu,
 Meagreness and local nullity of the scalar Maass cuspidal locus in marked hyperbolic Teichm\"uller space,
-preprint (2026), \href{https://doi.org/10.5281/zenodo.25704586}{doi:10.5281/zenodo.25704586}.
+preprint v1.1.0 (2026), \href{https://doi.org/10.5281/zenodo.25704586}{doi:10.5281/zenodo.25704586}.
 
 \bibitem{PWmany} Q. Peng and P. Wu,
 Generic simplicity of the scalar Laplace spectrum on closed hyperbolic surfaces of every genus at least three,
-preprint (2026), \href{https://doi.org/10.5281/zenodo.25734479}{doi:10.5281/zenodo.25734479}.
+preprint v1.0.1 (2026), \href{https://doi.org/10.5281/zenodo.25734479}{doi:10.5281/zenodo.25734479}.
 
 \bibitem{PR} Y. N. Petridis and M. S. Risager,
 \href{https://doi.org/10.1112/S0025579312001118}{Dissolving of cusp forms: higher-order Fermi's golden rules},
-\emph{Mathematika} \textbf{59} (2013), no.~2, 269--301.
+\emph{Mathematika} \textbf{59} (2013), no.~2, 269--301,
+\href{https://arxiv.org/abs/1003.2820v2}{arXiv:1003.2820v2}.
+
+\bibitem{PhP} R. Phillips,
+\href{https://doi.org/10.1007/PL00001614}{Perturbation theory for twisted automorphic functions},
+\emph{Geom. Funct. Anal.} \textbf{7} (1997), 120--144.
+
+\bibitem{PhS} R. Phillips,
+\href{https://doi.org/10.1090/S0002-9947-98-02164-3}{Scattering theory for twisted automorphic functions},
+\emph{Trans. Amer. Math. Soc.} \textbf{350} (1998), 2753--2778.
 
 \bibitem{PS85} R. S. Phillips and P. Sarnak,
 \href{https://doi.org/10.1007/BF01388610}{On cusp forms for co-finite subgroups of \(\mathrm{PSL}(2,\mathbb R)\)},
@@ -3843,9 +4033,19 @@ preprint (2026), \href{https://doi.org/10.5281/zenodo.25734479}{doi:10.5281/zeno
 \href{https://doi.org/10.4213/im9649e}{Resonances and discrete spectrum of the Laplace operator on hyperbolic surfaces},
 \emph{Izv. Math.} \textbf{89} (2025), no.~5, 1024--1039.
 
+\bibitem{Rog} K. Rogers,
+\href{https://doi.org/10.1090/S0002-9939-05-07918-9}{Sharp van der Corput estimates and minimal divided differences},
+\emph{Proc. Amer. Math. Soc.} \textbf{133} (2005), 3543--3550,
+\href{https://arxiv.org/abs/math/0311013v1}{arXiv:math/0311013v1}.
+
 \bibitem{Sa} P. Sarnak,
 \href{https://doi.org/10.1090/S0273-0979-03-00991-1}{Spectra of hyperbolic surfaces},
 \emph{Bull. Amer. Math. Soc.} (N.S.) \textbf{40} (2003), no.~4, 441--478.
+
+\bibitem{Sel} A. Selberg,
+Remarks on the distribution of poles of Eisenstein series,
+in \emph{Festschrift in Honor of I.~I. Piatetski-Shapiro}, Part~II,
+Israel Math. Conf. Proc., vol.~3, Weizmann, Jerusalem, 1990, 251--278.
 
 \bibitem{Venkov} A. B. Venkov,
 \href{https://doi.org/10.1007/978-94-009-1892-4}{\emph{Spectral Theory of Automorphic Functions and Its Applications}},
@@ -3855,17 +4055,25 @@ Mathematics and its Applications (Soviet Series), vol.~51, Kluwer, Dordrecht, 19
 \href{https://doi.org/10.1070/IM1983v021n03ABEH001800}{On analogues of the Artin factorization formulas in the spectral theory of automorphic functions connected with induced representations of Fuchsian groups},
 \emph{Math. USSR-Izv.} \textbf{21} (1983), no.~3, 435--443.
 
+\bibitem{Wan} X. Wan,
+Topological components of surface group representations into the unitary group,
+\href{https://arxiv.org/abs/2609.30603v1}{arXiv:2609.30603v1} (2026).
+
 \bibitem{Wo} S. A. Wolpert,
 \href{https://doi.org/10.2307/2946582}{Disappearance of cusp forms in special families},
 \emph{Ann. of Math.} (2) \textbf{139} (1994), no.~2, 239--291.
 
 \bibitem{WP} P. Wu and Q. Peng,
-\href{https://github.com/zxcipo753/phillips-sarnak-real-analytic-arcs-cusp-dissolution}{Cusp forms on fixed-twist length rays and real analytic arcs},
-preprint (2026).
+\href{https://github.com/zxcipo753/phillips-sarnak-real-analytic-arcs-cusp-dissolution/tree/v1.0.0}{Cusp forms on fixed-twist length rays and real analytic arcs},
+preprint v1.0.0 (2026).
 
 \bibitem{WPtwo} P. Wu and Q. Peng,
 Generic simplicity of the scalar Laplacian spectrum on closed hyperbolic surfaces of genus two,
-preprint (2026), \href{https://doi.org/10.5281/zenodo.25704465}{doi:10.5281/zenodo.25704465}.
+preprint v1.0.0 (2026), \href{https://doi.org/10.5281/zenodo.25704465}{doi:10.5281/zenodo.25704465}.
+
+\bibitem{Zar} M. Zargar,
+Random flat bundles and equidistribution,
+\href{https://arxiv.org/abs/2210.09547v2}{arXiv:2210.09547v2} (2023).
 
 \end{thebibliography}
 \endgroup
