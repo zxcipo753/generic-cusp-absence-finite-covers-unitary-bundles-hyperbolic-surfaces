@@ -2,29 +2,29 @@
   "title": "Generic absence of Maass cusp forms on finite covers unramified after filling and in finite-image unitary bundles with an ordinary cusp",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "publication_date": "2026-12-29",
   "language": "eng",
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485",
-      "affiliations": []
+      "orcid": "0009-0009-2486-2485"
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669",
-      "affiliations": []
+      "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>For a marked finite-area hyperbolic surface of genus g with p ≥ 1 punctures, generic simultaneous absence of Maass cusp forms on all finite covers unramified after filling holds exactly outside the three-punctured sphere and the once-punctured torus. The exceptional set is meagre and locally null in the base Teichmüller space. In each exceptional type the base itself always has infinitely many cuspidal eigenvalues.</p><p>For 2g + p ≥ 5, one generic set works for all finite-image unitary systems having identity holonomy on the entire fiber at some cusp. The result holds as well for any prescribed countable family of finite-dimensional unitary systems with such a cusp, allowing infinite monodromy. On the four-punctured sphere we treat sums of characters and systems with a second cusp whose holonomy has no real eigenvalues. On the twice-punctured torus we treat two ordinary cusps or a nonseparating curve whose holonomy has no real eigenvalues. These bundle statements require at least one ordinary cusp.</p><p>For 2g + p ≥ 4 we also obtain a criterion without this requirement for the complexification of a fixed two-dimensional orthogonal representation. Generic absence holds exactly when each complex irreducible summand has a nonzero fixed vector at some cusp. The criterion also applies to finite dihedral monodromy. In particular, on one generic set the connected three-sheeted covers carrying cusp forms are exactly those with a three-cycle around every puncture. Outside the two exceptional types, a connected finite cover with abelian monodromy is generically cusp-free exactly when each deck character is trivial at some puncture.</p><p>The proof separates the exponential rates of shifted collar frequencies, varies boundary slopes at a moving spectral root and detects reflection-odd states on a second passage across the collar. With ramification allowed, outside the exceptional types the least regular covering degrees forcing infinitely many cuspidal eigenvalues for every metric are 2 for even p, 3 for odd p ≥ 3 and 6 for p = 1. For one puncture a nonregular cover of degree 3 suffices.</p><p>Correspondence to Qian Peng (qianpeng@student.unimelb.edu.au).</p>",
+  "description": "First released on 2026-12-29 (Concept DOI: 10.5281/zenodo.25735166); revised on 2027-01-01 to add full-measure fixed-Gaussian and no-ordinary-cusp dissolution, the unconditional O(T/log T) joint resonance Weyl law, and sharp counterexamples.<p>On a marked finite-area hyperbolic surface with punctures, generic simultaneous absence of Maass cusp forms on every finite cover unramified after filling holds exactly outside the three-punctured sphere and the once-punctured torus. In both exceptions the base has infinitely many cuspidal eigenvalues at every metric. With ramification allowed, the least regular degrees forcing an infinite cuspidal spectrum outside the exceptional types are 2 for even p, 3 for odd p ≥ 3 and 6 for p = 1. A nonregular cover of degree 3 suffices for one puncture.</p><p>For 2g + p ≥ 5, the bundle theorem applies to every fixed finite-dimensional unitary system with identity holonomy at some cusp. We also treat small types, complexified orthogonal planes, finite dihedral groups, abelian monodromy and connected three-sheeted covers. One set of base metrics of full Fenchel–Nielsen Gaussian measure works for all eligible covers, all eligible finite-image systems and any prescribed countable family of further eligible systems. Analytic divided differences give local sublevel bounds. A Sylvester identity controls radiation from multiple eigenvalues.</p><p>On a sphere with p ≥ 5, let d_j be the dimension of the fixed space at puncture j in rank r ≥ 2. When every d_j &lt; r, at least one d_j is zero and their sum is at least r, absence holds almost surely for the Gaussian times any smooth probability on the nonempty stratum of peripheral tuples with product identity. This is a joint statement about metrics and representations.</p><p>For every fixed surface and system the discrete count plus the positive-height scattering pole count has an expansion through the linear term with error O(T/log T), without a spectral spacing assumption. The linear coefficient contains −log b divided by π, where b is the first surviving product denominator in the scattering determinant. Unrestricted free Haar sampling removes all channels almost surely for p ≥ 2 or r ≥ 2. A one-channel irreducible system on the punctured torus and cyclic covers with unchanged scattering poles show why the discrete count matters.</p><p>Correspondence to Qian Peng (qianpeng@student.unimelb.edu.au).</p>",
   "keywords": [
     "Maass cusp forms",
     "hyperbolic surfaces",
     "finite covers",
     "unitary local systems",
     "Teichmüller space",
-    "spectral deformation"
+    "spectral deformation",
+    "scattering resonances",
+    "Weyl law"
   ],
   "related_identifiers": [
     {

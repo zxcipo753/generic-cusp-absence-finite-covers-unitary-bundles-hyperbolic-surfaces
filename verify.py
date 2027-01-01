@@ -3,7 +3,9 @@
 
 Rational arithmetic and finite fields are used for the exact examples.
 The gamma and threshold tests use floating point without interval bounds.
-No spectral problem is solved.
+The permutation, radiation and angle tests use exact arithmetic. The
+positive radiation examples are finite pencils. No surface spectrum is
+computed, and the deck examples test a genuine obstruction to coupling.
 """
 import cmath
 from fractions import Fraction as F
@@ -196,11 +198,11 @@ def switches():
           % (P, count))
 
 
-def eye(n):
+def field_identity(n):
     return [[int(i == j) for j in range(n)] for i in range(n)]
 
 
-def mul(a, b):
+def field_product(a, b):
     cols = list(zip(*b))
     check(len(a[0]) == len(b), "matrix shapes")
     return [[sum(u*v for u, v in zip(row, col)) % P for col in cols] for row in a]
@@ -213,7 +215,7 @@ def lin(*pairs):
 
 def invert_det(a):
     n = len(a)
-    rows = [x[:] + y for x, y in zip(a, eye(n))]
+    rows = [x[:] + y for x, y in zip(a, field_identity(n))]
     det = 1
     for i in range(n):
         pivot = next((r for r in range(i, n) if rows[r][i] % P), None)
@@ -244,9 +246,9 @@ def mix(a, z):
     r = [[0]*(2*n) for _ in range(2*n)]
     for i in range(n):
         r[i][i+n], r[i+n][i] = inv(z), z
-    cosine = [row + row for row in eye(n)]
-    sine = eye(n) + lin((-1, eye(n)))
-    lhs = mul(cosine, mul(r, mul(a, mul(r, sine))))
+    cosine = [row + row for row in field_identity(n)]
+    sine = field_identity(n) + lin((-1, field_identity(n)))
+    lhs = field_product(cosine, field_product(r, field_product(a, field_product(r, sine))))
     rhs = lin((1, block(a, 1, 1)), (-1, block(a, 0, 0)),
               (z*z, block(a, 0, 1)), (-inv(z*z), block(a, 1, 0)))
     check(lhs == rhs, ("return identity", n, z))
@@ -257,7 +259,7 @@ def matrix_checks():
     # Deliberately allow singular diagonal blocks and multiplicities.
     count = 0
     for n in range(1, 6):
-        identity = eye(2*n)
+        identity = field_identity(2*n)
         check(mix(identity, 13) == [[0]*n for _ in range(n)], "blind identity")
         for h in (0, 3, 11):
             a = [[0]*(2*n) for _ in range(2*n)]
@@ -271,8 +273,9 @@ def matrix_checks():
                 resolvent, det = invert_det(lin((1, identity), (-t, a)))
                 if not det:
                     continue
-                eff = mul(resolvent, a)
-                check(lin((1, a), (t, mul(a, eff))) == eff, ("trace resolvent", n, h, t))
+                eff = field_product(resolvent, a)
+                check(lin((1, a), (t, field_product(a, eff))) == eff,
+                      ("trace resolvent", n, h, t))
                 top = invert_det(block(eff, 0, 1))[1]
                 check(top and invert_det(block(eff, 1, 0))[1], "lost sign rank")
                 # z^(2n) det(rhs) has degree <= 4n, with top coefficient det(A_+-).
@@ -284,7 +287,6 @@ def matrix_checks():
                 check(vals[0] == factorial(4*n)*top % P, ("extreme determinant", n, t))
                 count += 1
     print("PASS  %d matrix returns and extreme coefficients, fiber sizes 1 through 5" % count)
-
 
 
 def covering_checks():
@@ -324,11 +326,13 @@ def covering_checks():
     zero, one, neg = qi(0, 0), qi(1, 0), qi(-1, 0)
     i = gauss2(qi(0, 1), zero, zero, qi(0, -1))
     j = gauss2(zero, one, neg, zero)
-    center = lin((-1, eye(4)))
-    check(mul(i, i) == mul(j, j) == center, "squares of quaternion units")
-    comm = mul(mul(i, j), mul(invert_det(i)[0], invert_det(j)[0]))
-    check(comm == center and mul(comm, center) == eye(4), "peripheral relation")
-    check(invert_det(lin((1, center), (-1, eye(4))))[1], "peripheral fixed vector")
+    center = lin((-1, field_identity(4)))
+    check(field_product(i, i) == field_product(j, j) == center, "squares of quaternion units")
+    comm = field_product(field_product(i, j),
+                         field_product(invert_det(i)[0], invert_det(j)[0]))
+    check(comm == center and field_product(comm, center) == field_identity(4),
+          "peripheral relation")
+    check(invert_det(lin((1, center), (-1, field_identity(4))))[1], "peripheral fixed vector")
     print("PASS  Klein four, cyclic, symmetric and quaternion examples")
 
 
@@ -432,7 +436,453 @@ def threshold_diagnostic():
     print("PASS  floating-point threshold slopes, max relative discrepancy %.3g" % worst)
 
 
-if __name__ == "__main__":
+# Row-major matrices over the rationals. Represent complex matrices by
+# their real action on (Re v, Im v), so transpose is Hermitian adjoint.
+def matrix(rows):
+    return tuple(tuple(row) for row in rows)
+
+
+def fill(n, m, entry):
+    return matrix([entry(i, j) for j in range(m)] for i in range(n))
+
+
+def eye(n):
+    return fill(n, n, lambda i, j: int(i == j))
+
+
+def transpose(a):
+    return tuple(zip(*a))
+
+
+def scale(t, a):
+    return matrix([t * x for x in row] for row in a)
+
+
+def add(a, b, sign=1):
+    check((len(a), len(a[0])) == (len(b), len(b[0])), "addition dimensions")
+    return fill(len(a), len(a[0]), lambda i, j: a[i][j] + sign * b[i][j])
+
+
+def subtract(a, b):
+    return add(a, b, -1)
+
+
+def mul(a, *others):
+    for b in others:
+        check(len(a[0]) == len(b), "multiplication dimensions")
+        cols = transpose(b)
+        a = matrix([sum(x * y for x, y in zip(row, col)) for col in cols]
+                   for row in a)
+    return a
+
+
+def trace(a):
+    return sum(row[i] for i, row in enumerate(a))
+
+
+def elimination(a):
+    """Return rank and (for square matrices) determinant by exact elimination."""
+    rows = [list(map(F, row)) for row in a]
+    m, n = len(rows), len(rows[0])
+    pivots, det = 0, F(1)
+    for j in range(n):
+        p = next((i for i in range(pivots, m) if rows[i][j]), None)
+        if p is None:
+            continue
+        if p != pivots:
+            rows[pivots], rows[p] = rows[p], rows[pivots]
+            det = -det
+        d = rows[pivots][j]
+        det *= d
+        for i in range(pivots + 1, m):
+            if rows[i][j]:
+                c = rows[i][j] / d
+                for k in range(j, n):
+                    rows[i][k] -= c * rows[pivots][k]
+        pivots += 1
+    return pivots, (det if pivots == n else F(0)) if m == n else None
+
+
+def rank(a):
+    return elimination(a)[0]
+
+
+def det(a):
+    d = elimination(a)[1]
+    check(d is not None, "square determinant")
+    return d
+
+
+def operator_rank(n, action):
+    """Rank of a linear map on the n by n matrix space."""
+    rows = []
+    for k in range(n * n):
+        unit = fill(n, n, lambda i, j: int(n * i + j == k))
+        rows.append(tuple(x for row in action(unit) for x in row))
+    return rank(rows)
+
+
+def complex_block(re, im=None):
+    if im is None:
+        im = scale(0, re)
+    return (tuple(a + tuple(-x for x in b) for a, b in zip(re, im))
+            + tuple(b + a for a, b in zip(re, im)))
+
+
+def cyclic(n, shift=1):
+    return tuple((i + shift) % n for i in range(n))
+
+
+def compose(*perms):
+    p = tuple(range(len(perms[0])))
+    for q in perms:
+        p = tuple(p[j] for j in q)
+    return p
+
+
+def inverse(p):
+    return tuple(p.index(i) for i in range(len(p)))
+
+
+def commutator(a, b):
+    return compose(a, b, inverse(a), inverse(b))
+
+
+def relation(handles, cusps):
+    terms = [commutator(a, b) for a, b in handles] + list(cusps)
+    check(compose(*terms) == cyclic(len(terms[0]), 0), "surface relation")
+
+
+def cycles(p):
+    remaining, result = set(range(len(p))), []
+    while remaining:
+        i = min(remaining)
+        cycle = []
+        while i in remaining:
+            remaining.remove(i)
+            cycle.append(i)
+            i = p[i]
+        check(i == cycle[0], "cycle closes")
+        result.append(tuple(cycle))
+    return tuple(result)
+
+
+def permutation_matrix(p):
+    return fill(len(p), len(p), lambda i, j: int(p[j] == i))
+
+
+def reduced(p):
+    """Action on the sum-zero basis e_j - e_last."""
+    n = len(p) - 1
+    return fill(n, n, lambda i, j: int(p[j] == i) - int(p[n] == i))
+
+
+def check_one_cusp():
+    a, b = (1, 0, 2), (0, 2, 1)
+    c = inverse(commutator(a, b))
+    ident = cyclic(3, 0)
+    relation([(a, b), (ident, ident)], [c])
+    check(len(cycles(c)) == 1, "single lifted cusp in degree three")
+    check(det(subtract(eye(2), reduced(c))) == 3, "no peripheral fixed line")
+    ra, rb = reduced(a), reduced(b)
+    constrained = operator_rank(
+        2, lambda x: (subtract(mul(ra, x), mul(x, ra))
+                      + subtract(mul(rb, x), mul(x, rb))))
+    check(4 - constrained == 1, "scalar commutant of the sum-zero plane")
+
+    # A monomial matrix sends e_j to root^phase e_index. All phases
+    # are exponents modulo r. This tests the nonidentity on the Haar space.
+    for r in range(2, 13):
+        def multiply(left, right):
+            return tuple((left[i][0], (left[i][1] + k) % r) for i, k in right)
+
+        def clock(power):
+            return tuple((j, j * power % r) for j in range(r))
+
+        def shift(power):
+            return tuple(((j + power) % r, 0) for j in range(r))
+
+        comm = multiply(multiply(clock(1), shift(1)),
+                        multiply(clock(-1), shift(-1)))
+        check(comm == tuple((j, 1) for j in range(r)), "clock commutator")
+        cusp = tuple((j, (-1) % r) for j in range(r))
+        check(multiply(comm, cusp) == clock(0), "clock surface relation")
+        check(all(k != 0 for _, k in cusp), "no clock-shift channel")
+        check(len(set(k for _, k in clock(1))) == r, "distinct clock lines")
+        check(len(cycles(tuple(i for i, _ in shift(1)))) == 1, "transitive shift")
+    print("PASS  one-cusp S3 plane and clock/shift ranks 2 through 12")
+
+
+def check_tower():
+    for degree, expected_g, expected_p in [(2, 1, 2), (4, 1, 4)]:
+        a, b = cyclic(degree), cyclic(degree, 0)
+        c = inverse(commutator(a, b))
+        relation([(a, b)], [c])
+        p = len(cycles(c))
+        check(c == b and p == expected_p, "tower unramified after filling")
+        check(2 * expected_g - 2 + p == degree, "tower Euler characteristic")
+        check(len(cycles(a)) == 1, "tower connected")
+    check(all(cyclic(4)[j] % 2 == cyclic(2)[j % 2] for j in range(4)),
+          "projection from four sheets to two")
+    print("PASS  unramified tower (1,1) to (1,2) to (1,4), topology only")
+
+
+def check_one_channel():
+    """S4 on the sum-zero space. The base involution reverses both generators."""
+    a, b, lift = (1, 0, 2, 3), (0, 2, 3, 1), (0, 1, 3, 2)
+    c = inverse(commutator(a, b))
+    relation([(a, b)], [c])
+    check(c == (1, 2, 0, 3), "S4 peripheral cycle")
+    check(compose(lift, lift) == cyclic(4, 0), "order two intertwiner")
+    for p in (a, b):
+        check(compose(lift, p, lift) == inverse(p), "lift implements inversion")
+    group = {cyclic(4, 0)}
+    while True:
+        enlarged = group | {compose(x, y) for x in group for y in (a, b)}
+        if enlarged == group:
+            break
+        group = enlarged
+    check(len(group) == 24, "full S4 generated")
+    check(rank(subtract(reduced(c), eye(3))) == 2, "exactly one channel")
+    v = ((1,), (1,), (1,), (-3,))
+    check(mul(permutation_matrix(c), v) == v, "peripheral invariant vector")
+    orbit = [sum(mul(permutation_matrix(x), v), ()) for x in group]
+    check(rank(orbit) == 3, "peripheral translates span the whole fiber")
+    print("PASS  (1,1) irreducible S4 example, one channel and involution lift")
+
+
+def check_deck(d, p):
+    """Check every basis direction of a deck-equivariant sheet operator."""
+    deck = permutation_matrix(cyclic(d))
+    ident = eye(d)
+    powers = [ident]
+    for _ in range(1, d):
+        powers.append(mul(deck, powers[-1]))
+    check(mul(deck, powers[-1]) == ident, "deck period")
+    avg = scale(F(1, d), fill(d, d, lambda i, j: sum(x[i][j] for x in powers)))
+    hidden = subtract(ident, avg)
+    check(mul(avg, avg) == avg == transpose(avg), "orthogonal deck projection")
+    check(rank(avg) == 1 and rank(hidden) == d - 1, "channel complement")
+    check(mul(deck, avg) == avg, "invariant incoming data")
+    comm_rank = operator_rank(d, lambda x: subtract(mul(x, deck), mul(deck, x)))
+    check(d * d - comm_rank == d, "dimension of deck commutant")
+    check(rank([sum(x, ()) for x in powers]) == d, "independent deck powers")
+    means = fill(p, d, lambda i, j: 1)
+    blocks = []
+    for a in powers:
+        check(mul(a, deck) == mul(deck, a), "equivariant power")
+        check(rank(mul(avg, a, hidden)) == 0, "zero deck cross block")
+        blocks.extend(mul(means, a, hidden))
+    check(rank(blocks) == 0, "full Fermi matrix vanishes on every hidden mode")
+    check(rank(mul(means, avg)) == 1, "invariant sector remains visible")
+    # Independent calculation of the product of all nontrivial twist factors.
+    twist_product = det(subtract(eye(d - 1), reduced(cyclic(d))))
+    check(twist_product == d, "nontrivial character product at 1")
+    return twist_product
+
+
+# Encode c2 T^2 + (T/pi)(c_log log T + c_lin - log f - j log b_X).
+# f is a positive rational, while b_X is left as an unknown formal symbol.
+def weyl(chi, r, q, twist, b_scale, j):
+    # Integrate the leading identity and digamma densities over [-T,T].
+    int_abs = 2 * F(1, 2)
+    int_log = (2, -2)  # coefficients of T log T and T
+    area_over_pi = 2 * chi
+    quad = F(r * area_over_pi, 4) * int_abs
+    log_coeff, lin_coeff = (-F(q, 2) * t for t in int_log)
+    # The right boundary of log|phi| gives -2 log b times T/(2 pi).
+    right_weight = F(-2, 2)
+    check(right_weight == -1, "right boundary normalization")
+    return (quad, log_coeff, lin_coeff, F(2 ** q) * twist * b_scale, j)
+
+
+def combine(x, y):
+    return (x[0] + y[0], x[1] + y[1], x[2] + y[2], x[3] * y[3], x[4] + y[4])
+
+
+def check_covers():
+    examples = [(1, 2, 2, 2, 1), (1, 3, 3, 4, 3), (0, 5, 5, 6, 6)]
+    for g, p, d, genus_up, extra in examples:
+        unit = cyclic(d, 0)
+        c = cyclic(d)
+        relation([(unit, unit)] * g, [c] * p)
+        check(len(cycles(c)) == 1, "one lifted cusp for each base cusp")
+        chi = 2 * g - 2 + p
+        check(2 * genus_up - 2 + p == d * chi, "cover topology")
+        twist = check_deck(d, p)
+        # Exponents of d in the scalar scattering factor are pairs (1,s).
+        incoming_normalization = (0, -1)
+        outgoing_scaling = (1, -1)
+        c0, c1 = [p * (x + y) for x, y in zip(incoming_normalization,
+                                              outgoing_scaling)]
+        check(c0 == p and c1 == -2 * p, "determinant width exponents")
+        check(c0 * 2 + c1 == 0, "unitarity on real part one half")
+        b_scale = d ** ((-c1) // 2)
+        base = weyl(chi, 1, p, 1, 1, 1)
+        upstairs = weyl(d * chi, 1, p, 1, b_scale, 1)
+        hidden = weyl(chi, d - 1, 0, twist ** p, 1, 0)
+        check(base == (F(chi, 2), -p, p, 2 ** p, 1), "base coefficients")
+        check(hidden == (extra, 0, 0, d ** p, 0), "extra discrete coefficients")
+        check(combine(base, hidden) == upstairs, "Weyl additivity and log b sign")
+        check(combine(upstairs, upstairs)[0] == d * chi, "two-sided coefficient")
+        print(f"PASS  ({g},{p}) degree {d}, hidden Fermi rank 0, "
+              f"extra N = {extra} T^2 - {p} log({d}) T/pi to stated order")
+
+
+def check_scalar_pencil():
+    """Two-coordinate boundary model with one cusp vector and one channel."""
+    def scalar(a, b=0):
+        return complex_block(((a,),), ((b,),))
+
+    def reciprocal(a, b):
+        return scalar(F(a, a * a + b * b), F(-b, a * a + b * b))
+
+    # At the real root k the non-kernel block is c+i k, the mean trace
+    # is the second coordinate, and h is the off-diagonal form variation.
+    for k, c, h in [(2, 3, 5), (3, -2, -4), (1, 0, 2), (4, 7, 0)]:
+        ik2 = scalar(0, 2 * k)
+        inv = reciprocal(c, k)
+        e = mul(ik2, inv)
+        s = subtract(e, eye(2))
+        du = scale(-h, inv)
+        check(mul(s, transpose(s)) == eye(2), "unitary scattering value")
+        check(mul(scalar(c, k), e) == ik2, "Eisenstein trace equation")
+        check(mul(scalar(c, k), du) == scalar(-h), "differentiated equation")
+        check(mul(ik2, du, transpose(s)) == scale(-h, transpose(e)),
+              "Fermi pairing including adjoint and sign")
+        # Differentiate (k^2-z^2)(k^2+c-z^2+i z)-h^2 t^2 at t=0 twice.
+        zpp = scale(F(-h * h, k), inv)
+        width = mul(transpose(du), du)
+        fermi = scale(F(h * h, 4 * k * k), mul(transpose(e), e))
+        check(scalar(zpp[1][0]) == width == fermi, "Fermi width coefficient")
+        check((width[0][0] > 0) == (h != 0), "model nondegeneracy")
+    print("PASS  exact simple-root Eisenstein and Fermi identities in finite pencils")
+
+
+def check_clusters():
+    """Multiple-state identity, with one observed row and two states."""
+    g = complex_block(((2, 0), (0, 3)))
+    inv = complex_block(((F(1, 2), 0), (0, F(1, 3))))
+    c = complex_block(((1, 2),))
+    d = mul(transpose(c), c)
+    imag_unit = complex_block(scale(0, eye(2)), eye(2))
+    for symmetric, visible in [(((4, 0), (0, 6)), False),
+                               (((4, 1), (1, 9)), True)]:
+        z = mul(inv, add(complex_block(symmetric), scale(F(1, 2), mul(imag_unit, d))))
+        adj = transpose(z)
+        h = subtract(mul(g, z, z), mul(imag_unit, d, z))
+        check(h == transpose(h), "compressed conservative part is self-adjoint")
+        check(operator_rank(4, lambda x: add(mul(x, z), mul(adj, x))) == 16,
+              "invertible Sylvester map")
+        check(subtract(mul(g, z), mul(adj, g)) == mul(imag_unit, d),
+              "cluster dissipation identity")
+        # Ordinary trace of a realification is twice the real part.
+        im_trace = z[2][0] + z[3][1]
+        check(2 * im_trace == trace(mul(inv, d)) / F(2), "total width identity")
+        stack = c + mul(c, z)
+        check((det(mul(transpose(stack), stack)) > 0) == visible,
+              "cluster visibility includes mixed directions")
+        # The characteristic resultant is nonzero iff X Z - Z* X has
+        # full rank on complex-linear X. Use a real basis of dimension 8.
+        basis_images = []
+        for i in range(4):
+            unit = fill(2, 2, lambda a, b: int(2 * a + b == i))
+            for x in (complex_block(unit), complex_block(scale(0, unit), unit)):
+                basis_images.append(sum(subtract(mul(x, z), mul(adj, x)), ()))
+        check((rank(basis_images) == 8) == visible, "conjugate-root resultant")
+    print("PASS  exact cluster trace, Sylvester, rank and resultant tests")
+
+
+def diagonal_witness(dims, r, m):
+    """Return a table of rational angles in turns. No roots are rounded."""
+    marks = []
+    start = 0
+    for dim in dims:
+        row = {(start + i) % r for i in range(r - dim)}
+        marks.append(row)
+        start += r - dim
+    loads = [sum(i in row for row in marks) for i in range(r)]
+    check(max(loads) - min(loads) <= 1, "balanced column loads")
+    check(min(loads) >= 2 and max(loads) < len(dims), "column constraints")
+    leftover = m - r
+    theta = []
+    for load in loads:
+        inc = min(leftover, load - 2)
+        theta.append(F(1 + inc, load))
+        leftover -= inc
+    check(leftover == 0, "total phase allocation")
+    return fill(len(dims), r, lambda j, i: theta[i] if i in marks[j] else F(0))
+
+
+def check_angles():
+    count = 0
+    for r in range(2, 6):
+        for prefix in product(range(r), repeat=4):
+            dims = prefix + (0,)
+            total = sum(r - k for k in dims)
+            if sum(dims) < r or total < 2 * r:
+                continue
+            for m in range(r, total - r + 1):
+                angles = diagonal_witness(dims, r, m)
+                check(tuple(row.count(0) for row in angles) == dims,
+                      "exact prescribed peripheral fixed dimensions")
+                check(all(0 <= x < 1 for row in angles for x in row), "angle range")
+                check(sum(map(sum, angles)) == m, "total phase")
+                for col in transpose(angles):
+                    check(sum(col).denominator == 1, "diagonal product is identity")
+                    check(0 in col, "each character has an ordinary puncture")
+                # Last centered row of the SU(r) alcove after central rotation.
+                row = sorted(angles[-1])
+                a = m % r
+                center = [t - sum(row) / r + F(a, r) for t in row]
+                cut = r - a
+                rotated = [t - 1 for t in center[cut:]] + center[:cut]
+                # A repeated phase at the cut becomes opposite endpoints
+                # of the closed alcove, with difference exactly one.
+                spread = rotated[-1] - rotated[0]
+                check(sum(rotated) == 0 and rotated == sorted(rotated)
+                        and spread <= 1, "affine alcove rotation")
+                check((spread == 1) == (a > 0 and row[cut - 1] == row[cut]),
+                      "boundary exactly at a split repeated phase")
+                check(sorted(t % 1 for t in rotated) == sorted(t % 1 for t in center),
+                      "rotation preserves central translate")
+                count += 1
+    print(f"PASS  {count} exact five-puncture diagonal witnesses in ranks 2 through 5")
+
+
+def check_quartic_rank():
+    """Check the two-step pencil at k=1 through the fourth power of t."""
+    for coupling, expected in [(((1, 1), (0, 1)), 2),
+                               (((1, 1), (0, 0)), 1),
+                               (((0, 0), (0, 0)), 0)]:
+        lmat = complex_block(coupling)
+        ident = eye(4)
+        zero = scale(0, ident)
+        imag = complex_block(scale(0, eye(2)), eye(2))
+        outgoing = add(ident, imag)
+        reciprocal = scale(F(1, 2), subtract(ident, imag))
+        check(mul(outgoing, reciprocal) == ident, "outgoing inverse at 1")
+        # U has blocks I, Y, C. The first trace C_1 vanishes, and
+        # C_2 = L/(1+i). W = I-Z^2 starts in degree two.
+        y1 = scale(-1, ident)
+        c1 = zero
+        c2 = mul(reciprocal, lmat)
+        check(add(ident, y1) == zero == mul(outgoing, c1), "first variation")
+        check(add(mul(lmat, y1), mul(outgoing, c2)) == zero, "second trace")
+        gram = mul(transpose(c2), c2)
+        check(gram == scale(F(1, 2), mul(transpose(lmat), lmat)), "quartic Gram")
+        check(rank(c1) == 0 and rank(gram) == 2 * expected, "complex Fermi ranks")
+        # The middle block fixes Y_3. The first gives W_4 = -Y_3.
+        w2 = scale(-1, y1)
+        y3 = subtract(scale(-1, mul(y1, w2)), mul(transpose(lmat), c2))
+        z2 = scale(F(-1, 2), w2)
+        z4 = scale(F(1, 2), subtract(y3, mul(z2, z2)))
+        check(subtract(z4, transpose(z4)) == mul(imag, gram),
+              "fourth-order width from the characteristic equation")
+    print("PASS  quartic radiation with first Fermi rank 0 and higher ranks 2, 1, 0")
+
+
+def main():
     derivatives()
     rotation_and_labels()
     ordered_weights()
@@ -443,5 +893,16 @@ if __name__ == "__main__":
     plane_checks()
     gamma_diagnostic()
     threshold_diagnostic()
-    print("Finite checks passed. No formal or numerical proof of spectral absence is implied.")
+    check_one_cusp()
+    check_one_channel()
+    check_tower()
+    check_covers()
+    check_scalar_pencil()
+    check_clusters()
+    check_angles()
+    check_quartic_rank()
+    print("PASS  finite identities verified. Universal Fermi nondegeneracy is false.")
 
+
+if __name__ == "__main__":
+    main()
